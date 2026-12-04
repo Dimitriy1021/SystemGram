@@ -1,17 +1,37 @@
 {
   "schema": 1,
   "baseUrl": "https://raw.githubusercontent.com/Dimitriy1021/SystemGram/main/themes/",
-  "defaultThemeId": "systemgram_obsidian",
+  "defaultThemeId": "systemgram_midnight",
   "themes": [
     {
-      "id": "systemgram_obsidian",
-      "version": 1,
+      "id": "systemgram_midnight",
+      "version": 2,
       "isDefault": true,
+      "isDark": true,
+      "name_ru": "SystemGram Полночь OLED",
+      "name_en": "SystemGram Midnight OLED",
+      "desc_ru": "Фирменный глубокий OLED-графит в цвете иконки (сапфир и ледяной циан + жидкое стекло на Android)",
+      "desc_en": "Signature OLED sapphire & ice-cyan icon palette with Liquid Glass translucency on Android",
+      "previewColors": [
+        "#060911",
+        "#0C1322",
+        "#38BDF8",
+        "#1D4ED8"
+      ],
+      "androidFile": "systemgram_midnight.attheme",
+      "androidSha256": "886bf59516ff7a662292feffa0a9b5567b74d36d19fcf61adba5257418027f63",
+      "desktopFile": "systemgram_midnight.tdesktop-theme",
+      "desktopSha256": "f6ade3367588e00a76459ab322f0a6e3db1f84082fd63de2101f46293362f9db"
+    },
+    {
+      "id": "systemgram_obsidian",
+      "version": 2,
+      "isDefault": false,
       "isDark": true,
       "name_ru": "SystemGram Обсидиан",
       "name_en": "SystemGram Obsidian",
-      "desc_ru": "Фирменная глубокая тёмная палитра с ледяным циановым акцентом",
-      "desc_en": "Signature deep obsidian slate palette with crisp ice-cyan accent",
+      "desc_ru": "Спокойная глубокая графитовая палитра с ледяным голубым акцентом",
+      "desc_en": "Calm deep obsidian slate palette with crisp ice-blue accents",
       "previewColors": [
         "#0B0F17",
         "#121824",
@@ -19,13 +39,13 @@
         "#1A2D49"
       ],
       "androidFile": "systemgram_obsidian.attheme",
-      "androidSha256": "a3bf215506fc393a799a8a9ec48c3296a45de9c6eedcee93752c31548d5a5578",
+      "androidSha256": "23aafafc6abd7e34a20f5943c825b78da3aa7680e3707202da5becd9b474b832",
       "desktopFile": "systemgram_obsidian.tdesktop-theme",
       "desktopSha256": "fa8c5b07cd7ef4194c3e66d85b665f94d9892d28b555b086530293c2f87a50dc"
     },
     {
       "id": "systemgram_arctic",
-      "version": 1,
+      "version": 2,
       "isDefault": false,
       "isDark": false,
       "name_ru": "SystemGram Арктика",
@@ -39,29 +59,9 @@
         "#DCF0FF"
       ],
       "androidFile": "systemgram_arctic.attheme",
-      "androidSha256": "d448994cf6088c81552f4e1e51d8b29e1554614bceb3642401123979015c7480",
+      "androidSha256": "a6be8bfb31d42e7f25872f2b5f93a6648c19600c9aa160a0e82cdd611f0e3641",
       "desktopFile": "systemgram_arctic.tdesktop-theme",
       "desktopSha256": "d803009a23f7ce15507fbc73d613208a9c54e09a92b13a32b6954d18ae3a98d4"
-    },
-    {
-      "id": "systemgram_midnight",
-      "version": 1,
-      "isDefault": false,
-      "isDark": true,
-      "name_ru": "SystemGram Полночь OLED",
-      "name_en": "SystemGram Midnight OLED",
-      "desc_ru": "Глубокий OLED-графит для минимальной яркости и спокойного контраста",
-      "desc_en": "True OLED slate-black theme with calm sapphire accents and zero glare",
-      "previewColors": [
-        "#06080E",
-        "#0C101A",
-        "#60A5FA",
-        "#152340"
-      ],
-      "androidFile": "systemgram_midnight.attheme",
-      "androidSha256": "506136d88a3f56a484ffe7d584fb03ae39e983ec31023caadc54655b40230d4e",
-      "desktopFile": "systemgram_midnight.tdesktop-theme",
-      "desktopSha256": "d1e8afd1ac8c0e842fdf71ecba525930c3d4b1cf7327688ba3e551ea35e184a1"
     }
   ]
 }
