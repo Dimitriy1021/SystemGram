@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "baseUrl": "https://raw.githubusercontent.com/Dimitriy1021/SystemGram/main/themes/",
+  "defaultThemeId": "systemgram_obsidian",
+  "themes": [
+    {
+      "id": "systemgram_obsidian",
+      "version": 1,
+      "isDefault": true,
+      "isDark": true,
+      "name_ru": "SystemGram Обсидиан",
+      "name_en": "SystemGram Obsidian",
+      "desc_ru": "Фирменная глубокая тёмная палитра с ледяным циановым акцентом",
+      "desc_en": "Signature deep obsidian slate palette with crisp ice-cyan accent",
+      "previewColors": [
+        "#0B0F17",
+        "#121824",
+        "#38BDF8",
+        "#1A2D49"
+      ],
+      "androidFile": "systemgram_obsidian.attheme",
+      "androidSha256": "a3bf215506fc393a799a8a9ec48c3296a45de9c6eedcee93752c31548d5a5578",
+      "desktopFile": "systemgram_obsidian.tdesktop-theme",
+      "desktopSha256": "fa8c5b07cd7ef4194c3e66d85b665f94d9892d28b555b086530293c2f87a50dc"
+    },
+    {
+      "id": "systemgram_arctic",
+      "version": 1,
+      "isDefault": false,
+      "isDark": false,
+      "name_ru": "SystemGram Арктика",
+      "name_en": "SystemGram Arctic",
+      "desc_ru": "Светлая морозная тема с чистой читаемостью и океаническим акцентом",
+      "desc_en": "Crisp frosted daylight theme with pure legibility and ocean-blue accent",
+      "previewColors": [
+        "#EDF3FA",
+        "#FFFFFF",
+        "#0284C7",
+        "#DCF0FF"
+      ],
+      "androidFile": "systemgram_arctic.attheme",
+      "androidSha256": "d448994cf6088c81552f4e1e51d8b29e1554614bceb3642401123979015c7480",
+      "desktopFile": "systemgram_arctic.tdesktop-theme",
+      "desktopSha256": "d803009a23f7ce15507fbc73d613208a9c54e09a92b13a32b6954d18ae3a98d4"
+    },
+    {
+      "id": "systemgram_midnight",
+      "version": 1,
+      "isDefault": false,
+      "isDark": true,
+      "name_ru": "SystemGram Полночь OLED",
+      "name_en": "SystemGram Midnight OLED",
+      "desc_ru": "Глубокий OLED-графит для минимальной яркости и спокойного контраста",
+      "desc_en": "True OLED slate-black theme with calm sapphire accents and zero glare",
+      "previewColors": [
+        "#06080E",
+        "#0C101A",
+        "#60A5FA",
+        "#152340"
+      ],
+      "androidFile": "systemgram_midnight.attheme",
+      "androidSha256": "506136d88a3f56a484ffe7d584fb03ae39e983ec31023caadc54655b40230d4e",
+      "desktopFile": "systemgram_midnight.tdesktop-theme",
+      "desktopSha256": "d1e8afd1ac8c0e842fdf71ecba525930c3d4b1cf7327688ba3e551ea35e184a1"
+    }
+  ]
+}
