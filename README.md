@@ -1,54 +1,77 @@
 # SystemGram
 
-**SystemGram** (`v7.2.9`) — быстрый и защищённый клиент для **Windows x64** и **Android**, разработанный **@Dimitriy1021**.
+**SystemGram (`v7.2.9`)** — защищённый клиент Telegram для **Windows x64** и **Android**, разработанный **@Dimitriy1021** · *Privacy-focused Telegram client for Windows x64 and Android.*
 
-> Исходный код проекта закрыт. В этом репозитории публикуются только официальные релизы, контрольные суммы и декларация приватности.
+> Исходный код проекта закрыт. В этом официальном репозитории публикуются только релизы, контрольные суммы (`SHA256SUMS.txt`), каталог тем оформления и декларация приватности.  
+> *Note: Official project links are only `github.com/Dimitriy1021/SystemGram`, `dimitriy1021.github.io/SystemGram`, `t.me/systemgram_official` and `t.me/systemgram_verify`. Any unrelated domains (e.g. `.com`) do not belong to SystemGram.*
+
+🌐 **Официальная страница / Website:** https://dimitriy1021.github.io/SystemGram/  
+📦 **Релизы / Releases:** https://github.com/Dimitriy1021/SystemGram/releases/tag/v7.2.9  
+📢 **Telegram-канал / Channel:** https://t.me/systemgram_official  
+🛡 **Реестр верификации / Verification:** https://t.me/systemgram_verify  
 
 ---
 
-## Скачать последнюю версию (`v7.2.9`)
+## Скачать последнюю версию (`v7.2.9`) / Download
 
-👉 **[Открыть все файлы релиза v7.2.9](https://github.com/Dimitriy1021/SystemGram/releases/tag/v7.2.9)**
+👉 **[Открыть все файлы релиза v7.2.9 / Open Release v7.2.9](https://github.com/Dimitriy1021/SystemGram/releases/tag/v7.2.9)**
 
-| Платформа | Файл | Описание |
+| Платформа / Platform | Файл / File | Описание / Notes |
 |---|---|---|
-| **Windows (Установщик)** | `SystemGramSetup-7.2.9-x64.exe` | Установка с ярлыками, регистрацией ссылок `tg://` и опциональным портативным режимом |
-| **Windows (Standalone)** | `SystemGram-7.2.9-win64.exe` | Отдельный исполняемый файл без установки |
-| **Windows (Portable ZIP)** | `SystemGram-Portable-7.2.9-win64.zip` | Готовый портативный архив (`TelegramForcePortable` внутри) |
-| **Android (ARM64)** | `SystemGram-7.2.9-full-arm64.apk` | Установочный пакет для Android |
-| **Контрольные суммы** | `SHA256SUMS.txt` | SHA-256 хеши всех файлов релиза |
+| **Windows (Установщик / Installer)** | [`SystemGramSetup-7.2.9-x64.exe`](https://github.com/Dimitriy1021/SystemGram/releases/download/v7.2.9/SystemGramSetup-7.2.9-x64.exe) | Установка с ярлыками, регистрацией ссылок `tg://` и опциональным портативным режимом |
+| **Windows (Standalone)** | [`SystemGram-7.2.9-win64.exe`](https://github.com/Dimitriy1021/SystemGram/releases/download/v7.2.9/SystemGram-7.2.9-win64.exe) | Отдельный исполняемый файл без установки |
+| **Windows (Portable ZIP)** | [`SystemGram-Portable-7.2.9-win64.zip`](https://github.com/Dimitriy1021/SystemGram/releases/download/v7.2.9/SystemGram-Portable-7.2.9-win64.zip) | Готовый портативный архив (`TelegramForcePortable` внутри) |
+| **Android (ARM64)** | [`SystemGram-7.2.9-full-arm64.apk`](https://github.com/Dimitriy1021/SystemGram/releases/download/v7.2.9/SystemGram-7.2.9-full-arm64.apk) | Установочный пакет для Android |
+| **Контрольные суммы / Checksums** | [`SHA256SUMS.txt`](https://github.com/Dimitriy1021/SystemGram/releases/download/v7.2.9/SHA256SUMS.txt) | SHA-256 хеши всех файлов релиза |
+
+### Контрольные суммы (`SHA-256`)
+
+```text
+c9aadd459a1480161141584311cf396715eab820b96fc18ecd11f32933d5f036  SystemGram-7.2.9-full-arm64.apk
+eaf46c77309d0eaaf422d43ec7081b852dc9fe196aaeb414f8701f55c9786ab2  SystemGram-7.2.9-win64.exe
+69a653ce55b277c0e1adbdd6057fa38fcc956f10c7972e4bbf153933326f6b25  SystemGramSetup-7.2.9-x64.exe
+52cab1bc3c56c6272f0bbd96a89b556d5d8159c8adc5f6ce17b344987c1a2d93  SystemGram-Portable-7.2.9-win64.zip
+```
+
+Проверка в Windows PowerShell:
+
+```powershell
+Get-FileHash .\SystemGramSetup-7.2.9-x64.exe -Algorithm SHA256
+```
 
 ---
 
 ## Основные возможности (`v7.2.9`)
 
-- **Сквозное шифрование чатов (`AES-256-GCM`)**: шифрование текста, фото, файлов, голосовых сообщений и видеосообщений на устройстве перед отправкой (`🔒SG1:` / `.sgenc`).
-- **OTR / Perfect Forward Secrecy (`X25519` + `HKDF-SHA256`)**: режим с эфемерным храповиком сообщений (`🔒SG2O_H:` / `🔒SG2O:`), симметричной сверкой отпечатков ключа, защитой от повтора пакетов и криптографической денайабилити.
+- **Сквозное шифрование чатов (`AES-256-GCM`)**: шифрование текста, фото, файлов, голосовых и видеосообщений на устройстве перед отправкой (`🔒SG1:` / `.sgenc`).
+- **OTR / Perfect Forward Secrecy (`X25519` + `HKDF-SHA256`)**: режим с эфемерным храповиком сообщений (`🔒SG2O_H:` / `🔒SG2O:`), сверкой отпечатков ключа и защитой от повтора пакетов.
 - **Обмен ключами по QR и `ECDH P-256`**: безопасная настройка общего ключа между ПК и телефоном без ручной пересылки пароля.
-- **Взаимные исчезающие сообщения (`SG1T`)**: двустороннее согласование режима эфемерности между собеседниками с принудительным отключением Anti-Wipe, истории правок и кэширования одноразовых медиа на время сессии.
-- **Скрытые чаты (`*777#`) и Zero-Trace режим**: мгновенное скрытие выбранных диалогов из списка, поиска, меню пересылки и уведомлений, а также сокрытие чувствительных разделов настроек до разблокировки.
-- **Экстренная защита (`PIN`, `Decoy Mode`, `Kaboom`)**: основной и экстренный PIN-код с маскировкой, ложный режим (Decoy Mode), автоматическое мгновенное стирание локальных ключей и данных при превышении порога неверных попыток PIN (`Kaboom`), защита от скриншотов и записи экрана (`FLAG_SECURE` на Android, исключение из захвата экрана на Windows), блокировка превью в списке недавних задач и расширенный **Streamer Mode**.
-- **Анти-вайп «Сейф удалённых чатов 🛡» и полная история правок**: локальное сохранение удалённых сообщений и всех версий отредактированных сообщений в зашифрованном локальном хранилище (`AndroidKeyStore` / `Windows DPAPI` + `AES-256-GCM`).
-- **Гранулярный «Режим призрака» и выборочное прочтение**: глобальные настройки и независимые переопределения по каждому чату (онлайн-статус, прочтение, набор текста, истории), плюс ручная отправка отметки прочтения до выбранного сообщения.
-- **Безопасность медиа, буфера и файлов**: одноразовые медиа с перезаписью (шреддером) локального файла после просмотра, автоочистка буфера обмена после копирования чувствительных данных, санитайзер SVG (блокировка скриптов, обработчиков событий и внешних URL), локальная транскрибация голосовых без облака, запись видеосообщений `60 FPS / стерео`, экспорт переписки в изображение с редактированием и сокрытием фрагментов, дат и цитат.
-- **Кроссплатформенный бэкап `.tgsm` и аудит запуска**: перенос скрытых чатов и параметров защиты в шифрованном контейнере `TGSM1` (`PBKDF2-HMAC-SHA256`, 100 000 итераций + `AES-256-GCM`), встроенный аудит безопасности при запуске, встроенная пересылка трафика через **Tor SOCKS5 (`127.0.0.1:9050`)** без потери E2EE.
-- **Удобство и скорость**: пересылка без автора в 1 клик, `Regex`-фильтры, анти-мисклик, `Speed Boost`, `10+` аккаунтов, `Material You / Monet`, сменные иконки, встроенный переводчик (с блокировкой отправки E2EE/скрытых чатов), правила автоматизации и русская панель настроек.
+- **Взаимные исчезающие сообщения (`SG1T`)**: согласование режима эфемерности с отключением сохранения истории на время сессии.
+- **Скрытые чаты (`*777#`) и Zero-Trace режим**: сокрытие выбранных диалогов из списка, поиска, меню пересылки и уведомлений.
+- **Экстренная защита (`PIN`, `Decoy Mode`, `Kaboom`)**: основной и ложный PIN-код с маскировкой, защита от скриншотов и записи экрана (`FLAG_SECURE` на Android, исключение из захвата экрана на Windows), **Streamer Mode**.
+- **Анти-вайп «Сейф удалённых сообщений 🛡» и история правок**: зашифрованное локальное хранение (`AndroidKeyStore` / `Windows DPAPI` + `AES-256-GCM`).
+- **Режим призрака и выборочное прочтение**: гибкое управление онлайн-статусом, чтением, набором текста и просмотром историй на ПК и Android.
+- **Оформление из коробки (`SystemGram Полночь OLED` + Liquid Glass)**: единая тёмная сапфирово-циан палитра сразу после установки с каталогом тем в [`themes/`](themes/themes.json).
+- **Кроссплатформенный бэкап `.tgsm` и Tor SOCKS5 (`127.0.0.1:9050`)**: перенос настроек и скрытых чатов в шифрованном контейнере `TGSM1` (`PBKDF2-HMAC-SHA256` + `AES-256-GCM`).
+
+---
+
+## English Overview
+
+**SystemGram** (`v7.2.9`) is a privacy-hardened Telegram client for **Windows x64** and **Android** created by **@Dimitriy1021**.
+
+Key highlights:
+- **Zero-Telemetry Policy**: third-party analytics, crash-reporting SDKs and hidden telemetry endpoints are removed; network traffic goes strictly to official Telegram MTProto servers (directly or via user proxy / Tor SOCKS5).
+- **Device-Side Encryption**: client-side `AES-256-GCM` (`SG1`) and `X25519` + `HKDF-SHA256` OTR (`SG2O`) messaging with QR / `ECDH P-256` key exchange.
+- **Operational Privacy**: Hidden Chats, Decoy PIN / Emergency Wipe (`Kaboom`), Anti-Screenshot protection (`FLAG_SECURE` / Windows capture exclusion), Streamer Mode, granular Ghost Mode, encrypted Anti-Wipe Vault and `.tgsm` encrypted backups.
+- **Signature Design Out of the Box**: *SystemGram Midnight OLED* sapphire & ice-cyan theme with Liquid Glass styling on Android and built-in GitHub theme sync ([`themes/themes.json`](themes/themes.json)).
 
 ---
 
 ## Политика нулевой телеметрии (Zero-Telemetry Policy)
 
 1. **Полное удаление аналитических SDK и трекеров**: в **SystemGram** отключены и исключены все сторонние библиотеки телеметрии, аналитики и сбора отчётов о сбоях.
-2. **Отсутствие скрытых сетевых эндпоинтов**: клиент не отправляет фоновых телеметрических запросов, диагностических дампов, списков чатов, контактов или идентификаторов устройства на сторонние серверы. В штатном режиме сетевой трафик направляется исключительно на официальные дата-центры Telegram **MTProto** (напрямую или через выбранный пользователем прокси / Tor SOCKS5).
+2. **Отсутствие скрытых сетевых эндпоинтов**: клиент не отправляет фоновых телеметрических запросов, диагностических дампов, списков чатов, контактов или идентификаторов устройства на сторонние серверы. Трафик направляется исключительно на официальные дата-центры Telegram **MTProto** (напрямую или через выбранный прокси / Tor SOCKS5).
 3. **Изоляция приватных чатов от облачных утилит**: облачный перевод и внешний поиск по изображению технически заблокированы для скрытых чатов, E2EE-сообщений (`SG1` / `SG2O`), одноразовых медиа и локальных секретов.
-4. **Шифрование чувствительных данных на устройстве**: ключи, PIN-данные, матрица призрака, скрытые чаты, база Anti-Wipe и резервные контейнеры `.tgsm` хранятся в зашифрованном виде (`AES-256-GCM` под `AndroidKeyStore` или `Windows DPAPI`); открытые экспорты без шифрования отключены.
-5. **Чистые релизные сборки**: в Release-версиях **SystemGram** отключена запись отладочных логов на диск, а содержимое чувствительных сообщений и ключей не попадает в логи ни при каких условиях.
-
----
-
-## Проверка подлинности файлов (Windows PowerShell)
-
-```powershell
-Get-FileHash .\SystemGramSetup-7.2.9-x64.exe -Algorithm SHA256
-```
-Сравните полученный хеш с записью в `SHA256SUMS.txt` из релиза.
+4. **Шифрование чувствительных данных на устройстве**: ключи, PIN-данные, матрица призрака, скрытые чаты, база Anti-Wipe и резервные контейнеры `.tgsm` хранятся в зашифрованном виде (`AES-256-GCM` под `AndroidKeyStore` или `Windows DPAPI`).
+5. **Чистые релизные сборки**: в Release-версиях **SystemGram** отключена запись отладочных логов на диск, а содержимое чувствительных сообщений и ключей не попадает в логи.
