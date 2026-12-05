@@ -1,0 +1,4 @@
+themes/themes.json -text
+themes/themes.json.sig -text
+themes/*.attheme -text
+themes/*.tdesktop-theme binary

@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "version": 2,
   "baseUrl": "https://raw.githubusercontent.com/Dimitriy1021/SystemGram/main/themes/",
   "defaultThemeId": "systemgram_midnight",
   "themes": [
