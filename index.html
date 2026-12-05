@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SystemGram — Защищённый Telegram-клиент для Windows и Android</title>
+  <meta name="description" content="SystemGram (v7.2.9) — приватный Telegram-клиент для Windows x64 и Android без телеметрии: сквозное шифрование AES-256-GCM и X25519 OTR, Режим призрака, скрытые чаты, сейф удалённых сообщений и оформление Полночь OLED / Liquid Glass.">
+  <meta name="keywords" content="SystemGram, SystemGram GitHub, Telegram client Windows Android, приватный Telegram клиент, E2EE, Ghost Mode, режим призрака, Dimitriy1021">
+  <link rel="canonical" href="https://dimitriy1021.github.io/SystemGram/">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SystemGram v7.2.9 — Защищённый Telegram-клиент">
+  <meta property="og:description" content="Официальный сайт и релизы SystemGram для Windows x64 и Android. Нулевая телеметрия, E2EE, Режим призрака, скрытые чаты и тема Полночь OLED.">
+  <meta property="og:url" content="https://dimitriy1021.github.io/SystemGram/">
+  <meta property="og:image" content="https://dimitriy1021.github.io/SystemGram/assets/banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#060911">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SystemGram",
+    "softwareVersion": "7.2.9",
+    "applicationCategory": "CommunicationApplication",
+    "operatingSystem": "Windows x64, Android",
+    "url": "https://dimitriy1021.github.io/SystemGram/",
+    "downloadUrl": "https://github.com/Dimitriy1021/SystemGram/releases/tag/v7.2.9",
+    "image": "https://dimitriy1021.github.io/SystemGram/assets/banner.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Dimitriy1021",
+      "url": "https://github.com/Dimitriy1021"
+    },
+    "sameAs": [
+      "https://github.com/Dimitriy1021/SystemGram",
+      "https://t.me/systemgram_official",
+      "https://t.me/systemgram_verify"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-base: #060911;
+      --bg-surface: rgba(12, 19, 34, 0.78);
+      --bg-surface-strong: #0c1322;
+      --border-hairline: rgba(56, 189, 248, 0.2);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-ice: #38bdf8;
+      --accent-sapphire: #1d4ed8;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max-w: 1100px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      background:
+        radial-gradient(900px 460px at 15% -5%, rgba(29, 78, 216, 0.24), transparent 60%),
+        radial-gradient(700px 420px at 88% 8%, rgba(56, 189, 248, 0.16), transparent 62%),
+        var(--bg-base);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-ice);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent-ice);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(100% - 32px, var(--max-w));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 9, 17, 0.8);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-primary);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .lang-btn {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-ice);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .hero {
+      padding: 56px 0 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(29, 78, 216, 0.22);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-ice);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 4.4vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      margin: 0 0 26px;
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 58ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-sapphire), var(--accent-ice));
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(29, 78, 216, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-ice);
+      text-decoration: none;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .hero-visual {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .notice-bar {
+      margin: 12px 0 42px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(12, 19, 34, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .notice-bar strong {
+      color: var(--text-primary);
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(22px, 2.8vw, 30px);
+      letter-spacing: -0.02em;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .dl-card {
+      background: var(--bg-surface-strong);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dl-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-ice);
+    }
+
+    .hash {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: rgba(6, 9, 17, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+      word-break: break-all;
+    }
+
+    .cmd-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-strong);
+      border: 1px solid var(--border-subtle);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .english-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding: 26px 0 40px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 32px;
+      }
+      .grid-cards, .download-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo.jpg" alt="SystemGram Logo" width="34" height="34">
+        <span>SystemGram</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#downloads" data-ru="Скачать" data-en="Downloads">Скачать</a>
+        <a href="#features" data-ru="Возможности" data-en="Features">Возможности</a>
+        <a href="https://github.com/Dimitriy1021/SystemGram">GitHub</a>
+        <a href="https://t.me/systemgram_official">Telegram</a>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN / RU</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <div class="badge-pill" data-ru="Релиз v7.2.9 · Windows x64 & Android" data-en="Release v7.2.9 · Windows x64 & Android">Релиз v7.2.9 · Windows x64 &amp; Android</div>
+        <h1 data-ru="SystemGram — приватный клиент Telegram" data-en="SystemGram — Privacy-First Telegram Client">SystemGram — приватный клиент Telegram</h1>
+        <p class="lead" data-ru="Клиент для Windows и Android с нулевой телеметрией: локальное E2EE-шифрование, эфемерный OTR-режим, скрытые чаты, сейф удалённых сообщений, гибкий Режим призрака и фирменное оформление Полночь OLED + Liquid Glass." data-en="Zero-telemetry Telegram client for Windows x64 and Android featuring client-side E2EE, ephemeral OTR, Hidden Chats, encrypted Anti-Wipe Vault, Ghost Mode, and Midnight OLED / Liquid Glass themes.">Клиент для Windows и Android с нулевой телеметрией: локальное E2EE-шифрование, эфемерный OTR-режим, скрытые чаты, сейф удалённых сообщений, гибкий Режим призрака и фирменное оформление Полночь OLED + Liquid Glass.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://github.com/Dimitriy1021/SystemGram/releases/tag/v7.2.9" data-ru="Скачать v7.2.9 на GitHub" data-en="Download v7.2.9 on GitHub">Скачать v7.2.9 на GitHub</a>
+          <a class="btn-secondary" href="https://t.me/systemgram_official" data-ru="Официальный канал @systemgram_official" data-en="Official Channel @systemgram_official">Официальный канал @systemgram_official</a>
+        </div>
+        <div class="hero-meta">
+          <span><strong data-ru="Автор:" data-en="Developer:">Автор:</strong> <a href="https://github.com/Dimitriy1021">@Dimitriy1021</a></span>
+          <span><strong data-ru="Реестр верификации:" data-en="Verification:">Реестр верификации:</strong> <a href="https://t.me/systemgram_verify">@systemgram_verify</a></span>
+          <span><strong data-ru="Исходный код:" data-en="Distribution:">Исходный код:</strong> <span data-ru="Закрыт (официальные бинарные релизы)" data-en="Closed source (signed/checksummed binary releases)">Закрыт (официальные бинарные релизы)</span></span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/banner.jpg" alt="SystemGram — Windows и Android клиент Telegram" width="1376" height="768">
+      </div>
+    </div>
+
+    <div class="notice-bar">
+      <strong data-ru="Официальные адреса проекта:" data-en="Official addresses:">Официальные адреса проекта:</strong>
+      <span data-ru="домен и сайт — dimitriy1021.github.io/SystemGram, репозиторий — github.com/Dimitriy1021/SystemGram, канал — t.me/systemgram_official. Сторонние домены (включая systemgram.com) не имеют отношения к SystemGram." data-en="Website: dimitriy1021.github.io/SystemGram · GitHub: github.com/Dimitriy1021/SystemGram · Telegram: t.me/systemgram_official. Any unrelated third-party domains (including systemgram.com) do not belong to SystemGram.">домен и сайт — dimitriy1021.github.io/SystemGram, репозиторий — github.com/Dimitriy1021/SystemGram, канал — t.me/systemgram_official. Сторонние домены (включая systemgram.com) не имеют отношения к SystemGram.</span>
+    </div>
+
+    <section id="downloads">
+      <h2 data-ru="Официальные сборки v7.2.9" data-en="Official Releases v7.2.9">Официальные сборки v7.2.9</h2>
+      <div class="download-grid">
+        <article class="dl-card">
+          <div class="dl-top">
+            <h3 data-ru="Android (ARM64 APK)" data-en="Android (ARM64 APK)">Android (ARM64 APK)</h3>
+            <span class="dl-tag">85.6 MB</span>
+          </div>
+          <p data-ru="Полный пакет для смартфонов и планшетов Android с поддержкой тем Полночь OLED и Liquid Glass." data-en="Full Android package with Midnight OLED and Liquid Glass styling.">Полный пакет для смартфонов и планшетов Android с поддержкой тем Полночь OLED и Liquid Glass.</p>
+          <a class="btn-primary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v7.2.9/SystemGram-7.2.9-full-arm64.apk">SystemGram-7.2.9-full-arm64.apk</a>
+          <div class="hash">SHA-256: c9aadd459a1480161141584311cf396715eab820b96fc18ecd11f32933d5f036</div>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-top">
+            <h3 data-ru="Windows x64 (Установщик)" data-en="Windows x64 (Installer)">Windows x64 (Установщик)</h3>
+            <span class="dl-tag">56.4 MB</span>
+          </div>
+          <p data-ru="Установщик с ярлыками, регистрацией ссылок tg:// и опциональным портативным режимом." data-en="Inno Setup installer with Start/Desktop shortcuts and tg:// protocol registration.">Установщик с ярлыками, регистрацией ссылок tg:// и опциональным портативным режимом.</p>
+          <a class="btn-primary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v7.2.9/SystemGramSetup-7.2.9-x64.exe">SystemGramSetup-7.2.9-x64.exe</a>
+          <div class="hash">SHA-256: 69a653ce55b277c0e1adbdd6057fa38fcc956f10c7972e4bbf153933326f6b25</div>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-top">
+            <h3 data-ru="Windows x64 (Portable ZIP)" data-en="Windows x64 (Portable ZIP)">Windows x64 (Portable ZIP)</h3>
+            <span class="dl-tag">76.6 MB</span>
+          </div>
+          <p data-ru="Портативный архив для запуска с флешки или отдельной папки без установки в систему." data-en="Ready-to-extract portable archive with TelegramForcePortable directory.">Портативный архив для запуска с флешки или отдельной папки без установки в систему.</p>
+          <a class="btn-secondary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v7.2.9/SystemGram-Portable-7.2.9-win64.zip">SystemGram-Portable-7.2.9-win64.zip</a>
+          <div class="hash">SHA-256: 52cab1bc3c56c6272f0bbd96a89b556d5d8159c8adc5f6ce17b344987c1a2d93</div>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-top">
+            <h3 data-ru="Windows x64 (Standalone EXE)" data-en="Windows x64 (Standalone EXE)">Windows x64 (Standalone EXE)</h3>
+            <span class="dl-tag">239.6 MB</span>
+          </div>
+          <p data-ru="Отдельный исполняемый файл без инсталлятора и архивов. Файл контрольных сумм: SHA256SUMS.txt." data-en="Standalone single executable. Verify anytime against SHA256SUMS.txt.">Отдельный исполняемый файл без инсталлятора и архивов. Файл контрольных сумм: <a href="https://github.com/Dimitriy1021/SystemGram/releases/download/v7.2.9/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+          <a class="btn-secondary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v7.2.9/SystemGram-7.2.9-win64.exe">SystemGram-7.2.9-win64.exe</a>
+          <div class="hash">SHA-256: eaf46c77309d0eaaf422d43ec7081b852dc9fe196aaeb414f8701f55c9786ab2</div>
+        </article>
+      </div>
+      <div class="cmd-box">PowerShell: Get-FileHash .\SystemGramSetup-7.2.9-x64.exe -Algorithm SHA256</div>
+    </section>
+
+    <section id="features">
+      <h2 data-ru="Ключевые функции безопасности и интерфейса" data-en="Core Privacy & Interface Features">Ключевые функции безопасности и интерфейса</h2>
+      <div class="grid-cards">
+        <article class="card">
+          <h3 data-ru="Клиентское E2EE и OTR" data-en="Client-Side E2EE & OTR">Клиентское E2EE и OTR</h3>
+          <p data-ru="Локальное шифрование сообщений, фото и файлов на устройстве через AES-256-GCM (SG1) и X25519 + HKDF-SHA256 OTR с обменом ключами по QR." data-en="Encrypt messages, media and files on your device with AES-256-GCM (SG1) and X25519 + HKDF-SHA256 OTR plus QR key exchange.">Локальное шифрование сообщений, фото и файлов на устройстве через AES-256-GCM (SG1) и X25519 + HKDF-SHA256 OTR с обменом ключами по QR.</p>
+        </article>
+        <article class="card">
+          <h3 data-ru="Сейф удалённых сообщений" data-en="Encrypted Anti-Wipe Vault">Сейф удалённых сообщений</h3>
+          <p data-ru="Локальное сохранение удалённых сообщений и полной истории правок в шифрованной базе под AndroidKeyStore и Windows DPAPI." data-en="Preserves deleted messages and edit history locally inside an encrypted store backed by AndroidKeyStore and Windows DPAPI.">Локальное сохранение удалённых сообщений и полной истории правок в шифрованной базе под AndroidKeyStore и Windows DPAPI.</p>
+        </article>
+        <article class="card">
+          <h3 data-ru="Режим призрака и скрытые чаты" data-en="Ghost Mode & Hidden Chats">Режим призрака и скрытые чаты</h3>
+          <p data-ru="Гибкое скрытие онлайна, прочтения, набора текста и историй, а также скрытие личных диалогов из поиска, списка и уведомлений." data-en="Fine-grained control over online status, read receipts, typing and stories, plus Hidden Chats removed from lists, search and notifications.">Гибкое скрытие онлайна, прочтения, набора текста и историй, а также скрытие личных диалогов из поиска, списка и уведомлений.</p>
+        </article>
+        <article class="card">
+          <h3 data-ru="PIN, Decoy Mode и Kaboom" data-en="Decoy Mode & Emergency Wipe">PIN, Decoy Mode и Kaboom</h3>
+          <p data-ru="Экстренный PIN, режим приманки, мгновенное стирание ключей при неверных попытках и защита от скриншотов и записи экрана." data-en="Main and decoy PINs, emergency wipe on failed unlock attempts, screenshot blocking and expanded Streamer Mode.">Экстренный PIN, режим приманки, мгновенное стирание ключей при неверных попытках и защита от скриншотов и записи экрана.</p>
+        </article>
+        <article class="card">
+          <h3 data-ru="Нулевая телеметрия" data-en="Zero-Telemetry Policy">Нулевая телеметрия</h3>
+          <p data-ru="Отключены сторонние аналитические SDK и фоновые трекеры; сетевой трафик идёт только к серверам Telegram MTProto (или через прокси / Tor SOCKS5)." data-en="Third-party analytics SDKs and hidden telemetry endpoints are removed; traffic goes solely to Telegram MTProto or user proxy / Tor SOCKS5.">Отключены сторонние аналитические SDK и фоновые трекеры; сетевой трафик идёт только к серверам Telegram MTProto (или через прокси / Tor SOCKS5).</p>
+        </article>
+        <article class="card">
+          <h3 data-ru="Полночь OLED и Liquid Glass" data-en="Midnight OLED & Liquid Glass">Полночь OLED и Liquid Glass</h3>
+          <p data-ru="Фирменное тёмное оформление в цветах иконки с синхронизацией тем с GitHub без визуального шума сразу после установки." data-en="Curated sapphire & ice-cyan Midnight OLED theme applied out of the box with Liquid Glass styling on Android and GitHub theme sync.">Фирменное тёмное оформление в цветах иконки с синхронизацией тем с GitHub без визуального шума сразу после установки.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="overview-en">
+      <h2>About SystemGram (English)</h2>
+      <div class="english-box">
+        <strong>SystemGram</strong> is a cross-platform privacy-hardened Telegram client for <strong>Windows x64</strong> and <strong>Android</strong> maintained at <a href="https://github.com/Dimitriy1021/SystemGram">github.com/Dimitriy1021/SystemGram</a> and announced in <a href="https://t.me/systemgram_official">@systemgram_official</a>. It pairs device-side <code>AES-256-GCM</code> / <code>X25519</code> OTR encryption, Hidden Chats, Decoy PIN, Anti-Wipe Vault and Tor SOCKS5 routing with curated <em>Midnight OLED</em> and <em>Liquid Glass</em> themes. Every official binary release includes verifiable SHA-256 checksums in <code>SHA256SUMS.txt</code>.
+      </div>
+    </section>
+
+    <footer>
+      <span>SystemGram v7.2.9 · @Dimitriy1021</span>
+      <span>
+        <a href="https://github.com/Dimitriy1021/SystemGram">GitHub</a> ·
+        <a href="https://github.com/Dimitriy1021/SystemGram/releases/tag/v7.2.9">Releases</a> ·
+        <a href="https://t.me/systemgram_official">Telegram</a> ·
+        <a href="sitemap.xml">Sitemap</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("langToggle");
+      let lang = "ru";
+      btn.addEventListener("click", function () {
+        lang = lang === "ru" ? "en" : "ru";
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-ru][data-en]").forEach(function (el) {
+          el.textContent = el.getAttribute("data-" + lang);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
