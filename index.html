@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SystemGram — Защищённый Telegram-клиент для Windows, Android и iOS</title>
-  <meta name="description" content="SystemGram v8.0.0 — приватный кроссплатформенный Telegram-клиент для Windows x64, Android и iOS с нулевой телеметрией: сквозное шифрование SG1-Media v2 и X25519 OTR, Metadata-Shield 2.0, Приватность 2.0 «Периметр», бэкапы TGSM v3 и 8 новых тем иконок.">
-  <meta name="keywords" content="SystemGram, SystemGram iOS IPA, SystemGram Android APK, SystemGram Windows, приватный Telegram клиент, Metadata-Shield, E2EE, Ghost Mode, Dimitriy1021">
+  <title>SystemGram v8.2.0 — Работает без VPN · Приватный клиент Telegram</title>
+  <meta name="description" content="SystemGram v8.2.0 — кроссплатформенный Telegram-клиент для Windows x64, Android и iOS с работой без VPN из коробки (WSS, DPI-фрагментация, DoH, свой Cloudflare Worker), ускоренной отправкой файлов (+32%), 14 иконками, 12×10 галочками SGB2 и нулевой телеметрией.">
+  <meta name="keywords" content="SystemGram, SystemGram без VPN, SystemGram v8.2.0, SystemGram Android APK, SystemGram Windows, SystemGram iOS IPA, Cloudflare Worker Telegram, WSS MTProto, Metadata-Shield, E2EE, Dimitriy1021">
   <link rel="canonical" href="https://dimitriy1021.github.io/SystemGram/">
   <link rel="icon" type="image/png" href="assets/icons/default.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SystemGram — Защищённый Telegram-клиент">
-  <meta property="og:description" content="Официальный сайт и релизы SystemGram для Windows x64, Android и iOS. Нулевая телеметрия, SG1-Media v2, Metadata-Shield 2.0, Приватность 2.0 «Периметр» и оформление Полночь OLED.">
+  <meta property="og:title" content="SystemGram v8.2.0 — Работает без VPN">
+  <meta property="og:description" content="Официальный сайт SystemGram v8.2.0 для Windows x64, Android и iOS. Встроенный WSS + DPI-фрагментация + Cloudflare Worker без VPN, быстрая выгрузка +32%, 14 иконок и нулевая телеметрия.">
   <meta property="og:url" content="https://dimitriy1021.github.io/SystemGram/">
-  <meta property="og:image" content="https://dimitriy1021.github.io/SystemGram/assets/poster.jpg">
+  <meta property="og:image" content="https://dimitriy1021.github.io/SystemGram/assets/banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#060B16">
   <script type="application/ld+json">
@@ -20,13 +20,13 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "SystemGram",
-    "softwareVersion": "8.0.0",
+    "softwareVersion": "8.2.0",
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
     "applicationCategory": "CommunicationApplication",
     "operatingSystem": "Windows x64, Android, iOS",
     "url": "https://dimitriy1021.github.io/SystemGram/",
-    "downloadUrl": "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.0.0",
-    "image": "https://dimitriy1021.github.io/SystemGram/assets/poster.jpg",
+    "downloadUrl": "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.2.0",
+    "image": "https://dimitriy1021.github.io/SystemGram/assets/banner.jpg",
     "author": {
       "@type": "Person",
       "name": "Dimitriy1021",
@@ -56,10 +56,10 @@
       --text-secondary: #94A3B8;
       --accent-ice: #38BDF8;
       --accent-sapphire: #1D4ED8;
-      --theme-swatch: #38BDF8;
+      --accent-emerald: #10B981;
       --radius-lg: 22px;
       --radius-md: 15px;
-      --max-w: 1140px;
+      --max-w: 1160px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -70,8 +70,8 @@
       font-size: 16px;
       line-height: 1.6;
       background:
-        radial-gradient(960px 520px at 12% -6%, rgba(29, 78, 216, 0.26), transparent 62%),
-        radial-gradient(760px 440px at 90% 8%, rgba(56, 189, 248, 0.16), transparent 62%),
+        radial-gradient(960px 520px at 12% -6%, rgba(29, 78, 216, 0.28), transparent 62%),
+        radial-gradient(760px 440px at 90% 8%, rgba(16, 185, 129, 0.14), transparent 62%),
         var(--bg-base);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
@@ -85,7 +85,7 @@
     .topbar {
       position: sticky; top: 0; z-index: 30;
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      background: rgba(6, 11, 22, 0.84);
+      background: rgba(6, 11, 22, 0.86);
       border-bottom: 1px solid var(--border-subtle);
     }
     .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
@@ -102,20 +102,37 @@
       padding: 6px 13px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .lang-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    .lang-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.55), rgba(56, 189, 248, 0.35));
+      color: #FFFFFF;
+      border-color: var(--accent-ice);
+    }
 
     .hero {
-      padding: 52px 0 36px;
+      padding: 48px 0 34px;
       display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 36px; align-items: center;
     }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .badge-pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 5px 13px; border-radius: 999px;
       background: rgba(29, 78, 216, 0.24); border: 1px solid var(--border-hairline);
-      color: var(--accent-ice); font-size: 13px; font-weight: 600; margin-bottom: 18px;
+      color: var(--accent-ice); font-size: 13px; font-weight: 600;
     }
-    h1 { margin: 0 0 16px; font-size: clamp(32px, 4.3vw, 52px); line-height: 1.08; letter-spacing: -0.03em; }
-    .lead { margin: 0 0 24px; font-size: 17.5px; color: var(--text-secondary); max-width: 58ch; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .badge-pill.novpn {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #34D399;
+    }
+    .badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+      display: inline-block;
+    }
+    h1 { margin: 0 0 16px; font-size: clamp(32px, 4.3vw, 50px); line-height: 1.08; letter-spacing: -0.03em; }
+    .lead { margin: 0 0 22px; font-size: 17px; color: var(--text-secondary); max-width: 58ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
 
     .btn-primary, .btn-secondary {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -138,54 +155,89 @@
       padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
       background: var(--bg-chip); border: 1px solid var(--border-subtle); color: var(--text-primary);
     }
+    .plat-pill.emerald {
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.1);
+    }
 
     .hero-visual {
       background: var(--bg-surface-strong); border: 1px solid var(--border-hairline);
       border-radius: var(--radius-lg); overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-    .hero-visual video { display: block; width: 100%; height: auto; background: #060B16; }
+    .media-stage {
+      position: relative;
+      background: #060B16;
+      aspect-ratio: 1 / 1;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .media-stage.is-video { aspect-ratio: 16 / 9; }
+    .media-stage img, .media-stage video {
+      display: block; width: 100%; height: 100%; object-fit: cover; background: #060B16;
+    }
+    .media-stage video.hidden, .media-stage img.hidden { display: none; }
     .video-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 10px 16px; border-top: 1px solid var(--border-subtle);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; border-top: 1px solid var(--border-subtle);
       font-size: 13px; color: var(--text-secondary);
     }
+    .media-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .notice-bar {
-      margin: 10px 0 38px; padding: 14px 18px; border-radius: var(--radius-md);
+      margin: 10px 0 34px; padding: 14px 18px; border-radius: var(--radius-md);
       background: rgba(12, 21, 41, 0.88); border: 1px solid var(--border-subtle);
       color: var(--text-secondary); font-size: 14px;
     }
     .notice-bar strong { color: var(--text-primary); }
 
-    section { padding: 30px 0; }
+    section { padding: 28px 0; }
     h2 { margin: 0 0 10px; font-size: clamp(23px, 2.8vw, 31px); letter-spacing: -0.02em; }
     .section-sub { margin: 0 0 22px; color: var(--text-secondary); font-size: 15.5px; }
 
-    /* Interactive 8-Icon Gallery */
+    /* No-VPN Highlight Strip */
+    .novpn-box {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(12, 21, 41, 0.88));
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: var(--radius-lg); padding: 24px;
+    }
+    .novpn-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .novpn-step {
+      background: rgba(6, 11, 22, 0.72); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 16px;
+    }
+    .novpn-step .step-tag {
+      display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #34D399; margin-bottom: 6px;
+    }
+    .novpn-step h3 { margin: 0 0 6px; font-size: 16px; }
+    .novpn-step p { margin: 0; font-size: 13.8px; color: var(--text-secondary); }
+
+    /* Interactive 14-Icon Gallery */
     .icon-showcase {
       background: var(--bg-surface); border: 1px solid var(--border-hairline);
       border-radius: var(--radius-lg); padding: 24px;
-      display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 24px; align-items: center;
+      display: grid; grid-template-columns: 0.62fr 1.38fr; gap: 24px; align-items: center;
     }
     .icon-preview-box {
       background: rgba(6, 11, 22, 0.85); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md); padding: 26px 20px; text-align: center;
+      border-radius: var(--radius-md); padding: 24px 18px; text-align: center;
       display: flex; flex-direction: column; align-items: center; gap: 12px;
     }
     .icon-preview-box img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); }
     .icon-preview-title { font-size: 19px; font-weight: 700; color: var(--text-primary); }
-    .icon-preview-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--accent-ice); }
-    .icon-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .icon-preview-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--accent-ice); }
+    .icon-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
     .icon-btn {
       background: var(--bg-surface-strong); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md); padding: 12px 8px; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text-secondary);
-      font: inherit; font-size: 13px; font-weight: 600; transition: border-color 0.16s, transform 0.14s, color 0.16s;
+      border-radius: var(--radius-md); padding: 10px 6px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--text-secondary);
+      font: inherit; font-size: 12px; font-weight: 600; transition: border-color 0.16s, transform 0.14s, color 0.16s;
     }
     .icon-btn:hover { border-color: var(--border-hairline); color: var(--text-primary); transform: translateY(-1px); }
     .icon-btn[aria-pressed="true"] { border-color: var(--accent-ice); background: rgba(56, 189, 248, 0.12); color: var(--text-primary); }
-    .icon-btn img { width: 52px; height: 52px; border-radius: 13px; }
+    .icon-btn img { width: 48px; height: 48px; border-radius: 12px; }
 
     /* Downloads */
     .download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -199,6 +251,9 @@
     .dl-tag {
       font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.14); color: var(--accent-ice); white-space: nowrap;
+    }
+    .dl-tag.pending {
+      background: rgba(148, 163, 184, 0.16); color: #CBD5E1;
     }
     .hash {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -235,9 +290,16 @@
       color: var(--text-secondary); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
     }
 
+    @media (max-width: 1020px) {
+      .novpn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
     @media (max-width: 920px) {
       .hero, .icon-showcase { grid-template-columns: 1fr; }
       .grid-cards, .download-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .novpn-grid { grid-template-columns: 1fr; }
       .icon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
@@ -250,7 +312,8 @@
         <span>SystemGram</span>
       </a>
       <nav class="nav-links" aria-label="Навигация">
-        <a href="#icons" data-ru="Иконки" data-en="Icons">Иконки</a>
+        <a href="#no-vpn" data-ru="Без VPN" data-en="No VPN">Без VPN</a>
+        <a href="#icons" data-ru="14 иконок" data-en="14 Icons">14 иконок</a>
         <a href="#downloads" data-ru="Скачать" data-en="Downloads">Скачать</a>
         <a href="#features" data-ru="Возможности" data-en="Features">Возможности</a>
         <a href="https://github.com/Dimitriy1021/SystemGram">GitHub</a>
@@ -263,32 +326,49 @@
   <main id="top" class="wrap">
     <div class="hero">
       <div>
-        <div class="badge-pill" data-ru="Релиз v8.0.0 · Windows, Android и iOS" data-en="Release v8.0.0 · Windows, Android & iOS">Релиз v8.0.0 · Windows, Android и iOS</div>
-        <h1 data-ru="SystemGram — приватный клиент Telegram" data-en="SystemGram — Privacy-First Telegram Client">SystemGram — приватный клиент Telegram</h1>
-        <p class="lead" data-ru="Кроссплатформенный клиент для Windows, Android и iOS с нулевой телеметрией: сквозное шифрование SG1-Media v2 и OTR, полная зачистка EXIF/WebP/MP4 в Metadata-Shield 2.0, гибкий Периметр 2.0, интерактивные значки SGB2 и 8 тем иконок v8.0.0." data-en="Zero-telemetry Telegram client for Windows x64, Android and iOS featuring SG1-Media v2 encryption, Metadata-Shield 2.0 (JPEG/PNG/WebP/MP4 scrubbing), Perimeter 2.0 schedule, interactive SGB2 verification cards, TGSM v3 backups and 8 unified icons.">Кроссплатформенный клиент для Windows, Android и iOS с нулевой телеметрией: сквозное шифрование SG1-Media v2 и OTR, полная зачистка EXIF/WebP/MP4 в Metadata-Shield 2.0, гибкий Периметр 2.0, интерактивные значки SGB2 и 8 тем иконок v8.0.0.</p>
+        <div class="badge-row">
+          <div class="badge-pill novpn">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span data-ru="Работает без VPN из коробки" data-en="Works Without VPN Out of the Box">Работает без VPN из коробки</span>
+          </div>
+          <div class="badge-pill" data-ru="Релиз v8.2.0 · Windows и Android" data-en="Release v8.2.0 · Windows &amp; Android">Релиз v8.2.0 · Windows и Android</div>
+        </div>
+        <h1 data-ru="SystemGram v8.2.0 — работает без VPN" data-en="SystemGram v8.2.0 — Telegram Without VPN">SystemGram v8.2.0 — работает без VPN</h1>
+        <p class="lead" data-ru="Приватный клиент для Windows, Android и iOS со встроенным обходом блокировок без стороннего VPN: Telegram WebSocket over HTTPS (WSS), 3-сегментная DPI-фрагментация, DoH, свой Cloudflare Worker для DC1–DC5, ускоренная отправка файлов (+32%), 14 иконок и нулевая телеметрия." data-en="Zero-telemetry client for Windows x64, Android and iOS with built-in censorship bypass—no external VPN needed: Telegram WebSocket over HTTPS (WSS), 3-segment DPI splitting, DoH, private Cloudflare Worker for DC1–DC5, +32% faster WSS uploads and 14 app icons.">Приватный клиент для Windows, Android и iOS со встроенным обходом блокировок без стороннего VPN: Telegram WebSocket over HTTPS (WSS), 3-сегментная DPI-фрагментация, DoH, свой Cloudflare Worker для DC1–DC5, ускоренная отправка файлов (+32%), 14 иконок и нулевая телеметрия.</p>
         <div class="platform-pills">
+          <span class="plat-pill emerald" data-ru="WSS · DPI Split · Worker" data-en="WSS · DPI Split · Worker">WSS · DPI Split · Worker</span>
           <span class="plat-pill">Windows x64</span>
           <span class="plat-pill">Android ARM64</span>
-          <span class="plat-pill">iOS ARM64 (.ipa)</span>
+          <span class="plat-pill">iOS 16+</span>
         </div>
         <div class="cta-row">
-          <a class="btn-primary" href="#downloads" data-ru="Скачать v8.0.0" data-en="Download v8.0.0">Скачать v8.0.0</a>
-          <a class="btn-secondary" href="https://t.me/systemgram_official" data-ru="Канал @systemgram_official" data-en="Channel @systemgram_official">Канал @systemgram_official</a>
+          <a class="btn-primary" href="#downloads" data-ru="Скачать v8.2.0" data-en="Download v8.2.0">Скачать v8.2.0</a>
+          <a class="btn-secondary" href="https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.2.0" data-ru="Релиз на GitHub" data-en="GitHub Release v8.2.0">Релиз на GitHub</a>
+          <a class="btn-secondary" href="https://t.me/systemgram_official" data-ru="@systemgram_official" data-en="@systemgram_official">@systemgram_official</a>
         </div>
         <div class="hero-meta">
           <span><strong data-ru="Автор:" data-en="Developer:">Автор:</strong> <a href="https://github.com/Dimitriy1021">@Dimitriy1021</a></span>
           <span><strong data-ru="Реестр значков:" data-en="Verification:">Реестр значков:</strong> <a href="https://t.me/systemgram_verify">@systemgram_verify</a></span>
-          <span><strong data-ru="Лицензия:" data-en="License:">Лицензия:</strong> <a href="https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.0.0">GNU GPL v3</a></span>
+          <span><strong data-ru="Лицензия:" data-en="License:">Лицензия:</strong> <a href="https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.2.0">GNU GPL v3</a></span>
         </div>
       </div>
 
       <div class="hero-visual">
-        <video id="promoVideo" controls playsinline preload="metadata" poster="assets/poster.jpg">
-          <source src="assets/promo-16x9.mp4" type="video/mp4">
-        </video>
+        <div class="media-stage" id="mediaStage">
+          <img id="heroBannerImg" src="assets/banner.jpg" alt="SystemGram v8.2.0 — Works Without VPN">
+          <img id="heroLogoImg" class="hidden" src="assets/logo.jpg" alt="SystemGram v8.2.0 Logo — NO VPN">
+          <video id="promoVideo" class="hidden" controls playsinline preload="metadata" poster="assets/banner.jpg">
+            <source src="assets/promo-16x9.mp4" type="video/mp4">
+          </video>
+        </div>
         <div class="video-bar">
-          <span id="videoFormatLabel" data-ru="Обзор возможностей v8.0.0 (16:9 · 60 fps)" data-en="v8.0.0 Feature Showcase (16:9 · 60 fps)">Обзор возможностей v8.0.0 (16:9 · 60 fps)</span>
-          <button id="videoFormatBtn" class="lang-btn" type="button" data-ru="Переключить на 9:16" data-en="Switch to 9:16">Переключить на 9:16</button>
+          <span id="mediaLabel" data-ru="Баннер релиза v8.2.0 · Работа без VPN" data-en="Release v8.2.0 Banner · Works Without VPN">Баннер релиза v8.2.0 · Работа без VPN</span>
+          <div class="media-tabs">
+            <button id="tabBanner" class="lang-btn" type="button" aria-pressed="true" data-ru="Баннер" data-en="Banner">Баннер</button>
+            <button id="tabLogo" class="lang-btn" type="button" aria-pressed="false" data-ru="Логотип" data-en="Logo">Логотип</button>
+            <button id="tabVideo16" class="lang-btn" type="button" aria-pressed="false" data-ru="Видео 16:9" data-en="Video 16:9">Видео 16:9</button>
+            <button id="tabVideo9" class="lang-btn" type="button" aria-pressed="false" data-ru="Видео 9:16" data-en="Video 9:16">Видео 9:16</button>
+          </div>
         </div>
       </div>
     </div>
@@ -298,143 +378,178 @@
       <span data-ru="сайт — dimitriy1021.github.io/SystemGram, релизы — github.com/Dimitriy1021/SystemGram, канал — t.me/systemgram_official. Сторонние домены (включая systemgram.com) отношения к SystemGram не имеют." data-en="Website: dimitriy1021.github.io/SystemGram · GitHub: github.com/Dimitriy1021/SystemGram · Telegram: t.me/systemgram_official. Any third-party domains (including systemgram.com) are unrelated.">сайт — dimitriy1021.github.io/SystemGram, релизы — github.com/Dimitriy1021/SystemGram, канал — t.me/systemgram_official. Сторонние домены (включая systemgram.com) отношения к SystemGram не имеют.</span>
     </div>
 
+    <section id="no-vpn">
+      <div class="novpn-box">
+        <h2 data-ru="Как SystemGram v8.2.0 работает без VPN" data-en="How SystemGram v8.2.0 Works Without VPN">Как SystemGram v8.2.0 работает без VPN</h2>
+        <p class="section-sub" style="margin-bottom:0;" data-ru="Трафик остаётся зашифрованным ключами Telegram MTProto, проходя через стандартный HTTPS/WSS и обходя DPI-блокировки без сторонних VPN-приложений." data-en="All traffic remains encrypted end-to-end by Telegram MTProto while riding standard HTTPS/WSS tunnels to bypass DPI without external VPN apps.">Трафик остаётся зашифрованным ключами Telegram MTProto, проходя через стандартный HTTPS/WSS и обходя DPI-блокировки без сторонних VPN-приложений.</p>
+        <div class="novpn-grid">
+          <article class="novpn-step">
+            <span class="step-tag" data-ru="Старт 1.2 сек" data-en="1.2s Watchdog">Старт 1.2 сек</span>
+            <h3 data-ru="Автопереключение без пауз" data-en="Zero-Wait Fallback">Автопереключение без пауз</h3>
+            <p data-ru="Независимый watchdog работает на экране входа, PIN-блоке и в фоне (исправлена стартовая пауза 10–20 сек), сразу сохраняя рабочий маршрут." data-en="Background watchdog operates on login, PIN lock and in chat (fixing the 10–20s initial cooldown) and saves the working route immediately.">Независимый watchdog работает на экране входа, PIN-блоке и в фоне (исправлена стартовая пауза 10–20 сек), сразу сохраняя рабочий маршрут.</p>
+          </article>
+          <article class="novpn-step">
+            <span class="step-tag">WSS + DPI + DoH</span>
+            <h3 data-ru="Обход DPI и блокировок" data-en="DPI Split &amp; DoH">Обход DPI и блокировок</h3>
+            <p data-ru="Встроенный WSS (kws2/kws4), 3-сегментная нарезка TLS ClientHello и пакеты 32 КБ, DNS-over-HTTPS и автоопределение уже включённого VPN." data-en="Built-in Telegram WSS relays, 3-segment TLS ClientHello &amp; 32 KB WS framing, DNS-over-HTTPS and automatic active-VPN detection.">Встроенный WSS (kws2/kws4), 3-сегментная нарезка TLS ClientHello и пакеты 32 КБ, DNS-over-HTTPS и автоопределение уже включённого VPN.</p>
+          </article>
+          <article class="novpn-step">
+            <span class="step-tag" data-ru="Все DC1–DC5" data-en="Full DC1–DC5">Все DC1–DC5</span>
+            <h3 data-ru="Свой Cloudflare Worker" data-en="Own Cloudflare Worker">Свой Cloudflare Worker</h3>
+            <p data-ru="За 2 минуты подключается бесплатный ретранслятор (relay/cloudflare_worker.js) для чатов, медиа и аватарок DC1/DC3/DC5 с защитой RELAY_TOKEN." data-en="Deploy a free personal Worker in 2 minutes (relay/cloudflare_worker.js) with DPAPI/Keystore RELAY_TOKEN for full DC1–DC5 media and avatars.">За 2 минуты подключается бесплатный ретранслятор (relay/cloudflare_worker.js) для чатов, медиа и аватарок DC1/DC3/DC5 с защитой RELAY_TOKEN.</p>
+          </article>
+          <article class="novpn-step">
+            <span class="step-tag" data-ru="TCP / WSS / PRX" data-en="TCP / WSS / PRX">TCP / WSS / PRX</span>
+            <h3 data-ru="Пилюля статуса и скорость" data-en="Header Pill &amp; Speed">Пилюля статуса и скорость</h3>
+            <p data-ru="Компактная пилюля в шапке на ПК и телефоне, живой тест пинга DC1–DC5 и ускорение отдачи файлов через WSS на +32%." data-en="Unified compact header pill on Desktop &amp; Android, live DC1–DC5 latency probe and +32% faster file uploads over WSS.">Компактная пилюля в шапке на ПК и телефоне, живой тест пинга DC1–DC5 и ускорение отдачи файлов через WSS на +32%.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="icons">
-      <h2 data-ru="Восемь иконок SystemGram v8.0.0" data-en="Eight SystemGram v8.0.0 App Icons">Восемь иконок SystemGram v8.0.0</h2>
-      <p class="section-sub" data-ru="Единый градиентный щит и 8 настроенных тем для рабочего стола Windows, Android Adaptive Icons и альтернативных иконок iOS." data-en="Unified faceted shield mark across 8 coordinated palettes on Windows Desktop, Android Adaptive Icons, and iOS alternate icons.">Единый градиентный щит и 8 настроенных тем для рабочего стола Windows, Android Adaptive Icons и альтернативных иконок iOS.</p>
+      <h2 data-ru="14 иконок SystemGram и Конструктор" data-en="14 SystemGram App Icons &amp; Designer">14 иконок SystemGram и Конструктор</h2>
+      <p class="section-sub" data-ru="8 классических и 6 новых тем иконок v8.2.0 на Android и iOS, плюс встроенный Конструктор иконки (32 оттенка и выбор формы) на Windows Desktop." data-en="8 classic themes plus 6 new v8.2.0 icons on Android and iOS, alongside the procedural Desktop Icon Designer with 32 color accents.">8 классических и 6 новых тем иконок v8.2.0 на Android и iOS, плюс встроенный Конструктор иконки (32 оттенка и выбор формы) на Windows Desktop.</p>
       <div class="icon-showcase">
         <div class="icon-preview-box">
           <img id="iconPreviewImg" src="assets/icons/default.png" alt="Midnight Sapphire">
           <div class="icon-preview-title" id="iconPreviewTitle">Midnight Sapphire</div>
-          <div class="icon-preview-meta" id="iconPreviewMeta">id: default · Desktop / Android / iOS</div>
+          <div class="icon-preview-meta" id="iconPreviewMeta">id: default · AppIcon</div>
         </div>
         <div class="icon-grid" id="iconGrid">
-          <button class="icon-btn" type="button" aria-pressed="true" data-id="default" data-title="Midnight Sapphire" data-meta="id: default · AppIcon"><img src="assets/icons/default.png" alt="">Sapphire</button>
+          <button class="icon-btn" type="button" aria-pressed="true" data-id="default" data-title="Midnight Sapphire" data-meta="id: default · AppIcon"><img src="assets/icons/default.png" alt="">Default</button>
           <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_titanium" data-title="Arctic Titanium" data-meta="id: sg_titanium · AppIconTitanium"><img src="assets/icons/sg_titanium.png" alt="">Titanium</button>
           <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_obsidian" data-title="Stealth Obsidian" data-meta="id: sg_obsidian · AppIconObsidian"><img src="assets/icons/sg_obsidian.png" alt="">Obsidian</button>
-          <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_glass" data-title="Liquid Glass" data-meta="id: sg_glass · AppIconGlass"><img src="assets/icons/sg_glass.png" alt="">Liquid Glass</button>
+          <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_glass" data-title="Liquid Glass" data-meta="id: sg_glass · AppIconGlass"><img src="assets/icons/sg_glass.png" alt="">Glass</button>
           <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_crimson" data-title="Crimson Guard" data-meta="id: sg_crimson · AppIconCrimson"><img src="assets/icons/sg_crimson.png" alt="">Crimson</button>
           <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_emerald" data-title="Emerald Cipher" data-meta="id: sg_emerald · AppIconEmerald"><img src="assets/icons/sg_emerald.png" alt="">Emerald</button>
-          <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_gold" data-title="Royal Gold" data-meta="id: sg_gold · AppIconGold"><img src="assets/icons/sg_gold.png" alt="">Royal Gold</button>
+          <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_gold" data-title="Royal Gold" data-meta="id: sg_gold · AppIconGold"><img src="assets/icons/sg_gold.png" alt="">Gold</button>
           <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_minimal" data-title="Minimal Frost" data-meta="id: sg_minimal · AppIconMinimal"><img src="assets/icons/sg_minimal.png" alt="">Minimal</button>
+          <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_amoled" data-title="AMOLED Stealth" data-meta="id: sg_amoled · AppIconAmoled"><img src="assets/icons/sg_amoled.png" alt="">AMOLED</button>
+          <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_cyber" data-title="Cyber Neon" data-meta="id: sg_cyber · AppIconCyber"><img src="assets/icons/sg_cyber.png" alt="">Cyber</button>
+          <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_arctic" data-title="Arctic Ice" data-meta="id: sg_arctic · AppIconArctic"><img src="assets/icons/sg_arctic.png" alt="">Arctic</button>
+          <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_sapphire" data-title="Deep Sapphire" data-meta="id: sg_sapphire · AppIconSapphire"><img src="assets/icons/sg_sapphire.png" alt="">Sapphire</button>
+          <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_graphite" data-title="Graphite Metal" data-meta="id: sg_graphite · AppIconGraphite"><img src="assets/icons/sg_graphite.png" alt="">Graphite</button>
+          <button class="icon-btn" type="button" aria-pressed="false" data-id="sg_crimson_dark" data-title="Crimson Dark" data-meta="id: sg_crimson_dark · AppIconCrimsonDark"><img src="assets/icons/sg_crimson_dark.png" alt="">Crimson Dark</button>
         </div>
       </div>
     </section>
 
     <section id="downloads">
-      <h2 data-ru="Официальные сборки v8.0.0" data-en="Official Releases v8.0.0">Официальные сборки v8.0.0</h2>
-      <p class="section-sub" data-ru="Все файлы проверяются по SHA-256. Новая платформа iOS доступна в виде чистого пакета .ipa." data-en="Every build is verifiable via SHA256SUMS.txt. Native iOS ships as an unsigned .ipa archive.">Все файлы проверяются по SHA-256. Новая платформа iOS доступна в виде чистого пакета .ipa.</p>
+      <h2 data-ru="Официальные сборки v8.2.0" data-en="Official Releases v8.2.0">Официальные сборки v8.2.0</h2>
+      <p class="section-sub" data-ru="Все опубликованные сборки проверяются по SHA-256 через файл SHA256SUMS.txt." data-en="Every published package is verifiable via SHA256SUMS.txt.">Все опубликованные сборки проверяются по SHA-256 через файл SHA256SUMS.txt.</p>
       <div class="download-grid">
         <article class="dl-card">
           <div class="dl-top">
             <h3 data-ru="Android (ARM64 APK)" data-en="Android (ARM64 APK)">Android (ARM64 APK)</h3>
-            <span class="dl-tag" id="tag-apk">83.0 MB</span>
+            <span class="dl-tag" id="tag-apk">83.4 MB</span>
           </div>
-          <p data-ru="Полный клиент для смартфонов Android (arm64-v8a) с темами Полночь OLED, Liquid Glass, SGB2 и Metadata-Shield 2.0." data-en="Full Android (arm64-v8a) release with Midnight OLED, Liquid Glass, SGB2 cards and Metadata-Shield 2.0.">Полный клиент для смартфонов Android (arm64-v8a) с темами Полночь OLED, Liquid Glass, SGB2 и Metadata-Shield 2.0.</p>
-          <a class="btn-primary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.0.0/SystemGram-8.0.0-full-arm64.apk">SystemGram-8.0.0-full-arm64.apk</a>
-          <div class="hash" id="sha-apk">SHA-256: e0f704673b3032931bf064450f314bde6773eec4a654e37d88fb5f610e3acb3a</div>
-        </article>
-
-        <article class="dl-card">
-          <div class="dl-top">
-            <h3 data-ru="iOS 16+ (ARM64 IPA)" data-en="iOS 16+ (ARM64 IPA)">iOS 16+ (ARM64 IPA)</h3>
-            <span class="dl-tag" id="tag-ipa">17.8 MB</span>
-          </div>
-          <p data-ru="Нативный SwiftUI-клиент на TDLib с Keychain Vault, экстренным PIN/Decoy, SG1-Media v2, Периметром 2.0 и 8 иконками." data-en="Native SwiftUI + TDLib client featuring Keychain Vault, PIN/Decoy, SG1-Media v2, Perimeter 2.0 and 8 alternate icons.">Нативный SwiftUI-клиент на TDLib с Keychain Vault, экстренным PIN/Decoy, SG1-Media v2, Периметром 2.0 и 8 иконками.</p>
-          <a class="btn-primary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.0.0/SystemGram-8.0.0-ios-unsigned.ipa">SystemGram-8.0.0-ios-unsigned.ipa</a>
-          <div class="hash" id="sha-ipa">SHA-256: c33e7daf554a8fd8f35c7762f16c0e8abd06314c71cfdbf9529d8817acee7408</div>
+          <p data-ru="Полная сборка (arm64-v8a): режим без VPN (WSS, DPI-сплит 32 КБ, Cloudflare Worker, DoH), пилюля статуса в шапке, 14 иконок, 12×10 SGB2 и Metadata-Shield 2.0." data-en="Full Android (arm64-v8a) release with No-VPN Mode (WSS, 32 KB DPI split, Cloudflare Worker, DoH), header status pill, 14 icons and 12×10 SGB2.">Полная сборка (arm64-v8a): режим без VPN (WSS, DPI-сплит 32 КБ, Cloudflare Worker, DoH), пилюля статуса в шапке, 14 иконок, 12×10 SGB2 и Metadata-Shield 2.0.</p>
+          <a class="btn-primary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.2.0/SystemGram-8.2.0-full-arm64.apk">SystemGram-8.2.0-full-arm64.apk</a>
+          <div class="hash" id="sha-apk">SHA-256: fa6fdd11caf9f9d83b93d2cb2a6befe8b9d78d0fa298157628580e03b6dcd4e8</div>
         </article>
 
         <article class="dl-card">
           <div class="dl-top">
             <h3 data-ru="Windows x64 (Установщик)" data-en="Windows x64 (Installer)">Windows x64 (Установщик)</h3>
-            <span class="dl-tag" id="tag-setup">55.1 MB</span>
+            <span class="dl-tag" id="tag-setup">55.2 MB</span>
           </div>
-          <p data-ru="Установщик с ярлыками, регистрацией ссылок tg://, опциональным портативным режимом и поддержкой 8 иконок трея." data-en="Inno Setup installer with Start/Desktop shortcuts, tg:// links, optional portable mode and 8 icon themes.">Установщик с ярлыками, регистрацией ссылок tg://, опциональным портативным режимом и поддержкой 8 иконок трея.</p>
-          <a class="btn-secondary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.0.0/SystemGramSetup-8.0.0-x64.exe">SystemGramSetup-8.0.0-x64.exe</a>
-          <div class="hash" id="sha-setup">SHA-256: f08bfbfc87f28d213bb7777f668faae50c1bcfd3df74f496c64e80de75512f00</div>
+          <p data-ru="Установщик Windows x64 с автопереключением в WSS (1.2 с), ускоренной выгрузкой файлов (+32%), Конструктором иконок, Заметками и ярлыками tg://." data-en="Windows x64 Inno Setup installer with 1.2s WSS watchdog, +32% faster WSS uploads, Icon Designer, Peer Notes and tg:// handler.">Установщик Windows x64 с автопереключением в WSS (1.2 с), ускоренной выгрузкой файлов (+32%), Конструктором иконок, Заметками и ярлыками tg://.</p>
+          <a class="btn-primary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.2.0/SystemGramSetup-8.2.0-x64.exe">SystemGramSetup-8.2.0-x64.exe</a>
+          <div class="hash" id="sha-setup">SHA-256: c4ce4b2190f4378ac9be21b69cd467a4aabaaa0ae0e1a40bd404052b0fe7bac8</div>
         </article>
 
         <article class="dl-card">
           <div class="dl-top">
             <h3 data-ru="Windows x64 (Portable ZIP &amp; EXE)" data-en="Windows x64 (Portable ZIP &amp; EXE)">Windows x64 (Portable ZIP &amp; EXE)</h3>
-            <span class="dl-tag" id="tag-zip">74.5 MB</span>
+            <span class="dl-tag" id="tag-zip">74.4 MB / 231.3 MB</span>
           </div>
-          <p data-ru="Портативный архив с TelegramForcePortable или автономный EXE для запуска без установки в систему." data-en="Portable ZIP archive with TelegramForcePortable directory or standalone single executable.">Портативный архив с TelegramForcePortable или автономный EXE для запуска без установки в систему.</p>
+          <p data-ru="Портативный архив с TelegramForcePortable или автономный одиночный EXE без установки в систему." data-en="Portable ZIP archive with TelegramForcePortable directory or standalone single executable.">Портативный архив с TelegramForcePortable или автономный одиночный EXE без установки в систему.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn-secondary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.0.0/SystemGram-Portable-8.0.0-win64.zip">Portable ZIP</a>
-            <a class="btn-secondary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.0.0/SystemGram-8.0.0-win64.exe">Standalone EXE</a>
+            <a class="btn-secondary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.2.0/SystemGram-Portable-8.2.0-win64.zip">Portable ZIP</a>
+            <a class="btn-secondary" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.2.0/SystemGram-8.2.0-win64.exe">Standalone EXE</a>
           </div>
-          <div class="hash" id="sha-zip">ZIP: 9ab7f4bc47e83e0bc2ac9a2da05d66731e995599b6c061431f4b9fb50db96d39 · EXE: c4430ab4dc88c7573f4a086413b90095c9a7f66e8bd341f5828c1abd4b3e318c</div>
+          <div class="hash" id="sha-zip">ZIP: c283f395aeb10796732c5b219c06bea5beeb37a1f604fcd54e57ebdd88ea9a5b · EXE: 69981136e79cb0daed16418dfd6db99290b5f5bcd7a2236c145c61d74a90be00</div>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-top">
+            <h3 data-ru="iOS 16+ (ARM64 IPA)" data-en="iOS 16+ (ARM64 IPA)">iOS 16+ (ARM64 IPA)</h3>
+            <span class="dl-tag pending" data-ru="Сборка в GitHub Actions" data-en="CI macOS Build">Сборка в GitHub Actions</span>
+          </div>
+          <p data-ru="Нативный SwiftUI-клиент на TDLib с Keychain Vault, PIN/Decoy, SG1-Media v2, Периметром 2.0, Заметками и 14 темами иконок. Unsigned .ipa собирается на macOS через AltStore / SideStore / TrollStore." data-en="Native SwiftUI + TDLib build with Keychain Vault, PIN/Decoy, SG1-Media v2, Perimeter 2.0, Peer Notes and 14 app icons. Unsigned .ipa builds on macOS via GitHub Actions for AltStore / SideStore / TrollStore.">Нативный SwiftUI-клиент на TDLib с Keychain Vault, PIN/Decoy, SG1-Media v2, Периметром 2.0, Заметками и 14 темами иконок. Unsigned .ipa собирается на macOS через AltStore / SideStore / TrollStore.</p>
+          <a class="btn-secondary" href="https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.2.0" data-ru="Открыть страницу релиза v8.2.0" data-en="Open v8.2.0 Release Page">Открыть страницу релиза v8.2.0</a>
+          <div class="hash">Target: SystemGram-8.2.0-ios-unsigned.ipa · Version 8.2.0 (build 8002000)</div>
         </article>
       </div>
 
       <div class="ios-guide">
-        <strong data-ru="Установка SystemGram на iPhone / iPad:" data-en="Installing SystemGram on iOS (iPhone / iPad):">Установка SystemGram на iPhone / iPad:</strong>
-        <span data-ru="Скачайте SystemGram-8.0.0-ios-unsigned.ipa и установите через AltStore, SideStore или TrollStore. При первом запуске без вшитых ключей введите свой Telegram API ID / API Hash (с my.telegram.org) прямо на стартовом экране." data-en="Download SystemGram-8.0.0-ios-unsigned.ipa and sideload via AltStore, SideStore or TrollStore. If no embedded API keys are configured, enter your Telegram API ID / API Hash from my.telegram.org directly at launch.">Скачайте SystemGram-8.0.0-ios-unsigned.ipa и установите через AltStore, SideStore или TrollStore. При первом запуске без вшитых ключей введите свой Telegram API ID / API Hash (с my.telegram.org) прямо на стартовом экране.</span>
+        <strong data-ru="Как подключить свой бесплатный Cloudflare Worker (если провайдер режет DC1/DC3/DC5):" data-en="How to connect your free Cloudflare Worker (if your ISP blocks DC1/DC3/DC5):">Как подключить свой бесплатный Cloudflare Worker (если провайдер режет DC1/DC3/DC5):</strong>
+        <span data-ru="встроенный WSS по умолчанию открывает DC2 и DC4; чтобы без VPN грузились абсолютно все чаты, аватарки и медиа с DC1–DC5, вставьте код из relay/cloudflare_worker.js в Cloudflare Workers, задайте секрет RELAY_TOKEN и укажите URL в «Настройки → Сеть и скорость (Без VPN)»." data-en="built-in WSS covers DC2 and DC4 out of the box; for 100% coverage across DC1–DC5 media and avatars, deploy relay/cloudflare_worker.js to Cloudflare Workers (free tier), set RELAY_TOKEN secret and paste your URL in Network &amp; Speed Settings.">встроенный WSS по умолчанию открывает DC2 и DC4; чтобы без VPN грузились абсолютно все чаты, аватарки и медиа с DC1–DC5, вставьте код из relay/cloudflare_worker.js в Cloudflare Workers, задайте секрет RELAY_TOKEN и укажите URL в «Настройки → Сеть и скорость (Без VPN)».</span>
       </div>
 
       <div class="cmd-box" id="cmd-box">
-        PowerShell: Get-FileHash .\SystemGramSetup-8.0.0-x64.exe -Algorithm SHA256<br>
-        Checksum manifest: <a href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.0.0/SHA256SUMS.txt">SHA256SUMS.txt</a> ·
-        GPL v3 Source: <a href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.0.0/SystemGram-8.0.0-source.tar.gz">SystemGram-8.0.0-source.tar.gz</a>
+        PowerShell: Get-FileHash .\SystemGramSetup-8.2.0-x64.exe -Algorithm SHA256<br>
+        Checksum manifest: <a href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.2.0/SHA256SUMS.txt">SHA256SUMS.txt</a> ·
+        GPL v3 Source: <a href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.2.0/SystemGram-8.2.0-source.tar.gz">SystemGram-8.2.0-source.tar.gz</a> (SHA-256: 8c0810a9db0cac4d2afc76b4bcb841e9a4e5b71a39c33244c9d64a1438c01065)
       </div>
     </section>
 
     <section id="features">
-      <h2 data-ru="Ключевые функции безопасности v8.0.0" data-en="Core v8.0.0 Security Architecture">Ключевые функции безопасности v8.0.0</h2>
-      <p class="section-sub" data-ru="Единые криптографические протоколы для Windows Desktop, Android и iOS." data-en="Unified cryptography and privacy enforcement across Windows Desktop, Android and iOS.">Единые криптографические протоколы для Windows Desktop, Android и iOS.</p>
+      <h2 data-ru="Ключевые функции безопасности и новинки v8.2.0" data-en="Core Security &amp; v8.2.0 Highlights">Ключевые функции безопасности и новинки v8.2.0</h2>
+      <p class="section-sub" data-ru="Единые криптографические протоколы, защита от утечек и быстрый сетевой стек." data-en="Unified cryptography, anti-leak protection and fast censorship-resistant networking.">Единые криптографические протоколы, защита от утечек и быстрый сетевой стек.</p>
       <div class="grid-cards">
         <article class="card">
+          <h3 data-ru="12×10 галочек SGB2 и Верификация" data-en="12×10 SGB2 Verification Badges">12×10 галочек SGB2 и Верификация</h3>
+          <p data-ru="12 форм значков в 10 расцветках с криптоподписью Ed25519 по реестру @systemgram_verify. По клику открывается карточка подлинности с Seq #." data-en="12 badge shapes across 10 colors signed via Ed25519 against @systemgram_verify. Tapping opens the interactive authenticity card with Seq #.">12 форм значков в 10 расцветках с криптоподписью Ed25519 по реестру @systemgram_verify. По клику открывается карточка подлинности с Seq #.</p>
+        </article>
+        <article class="card">
+          <h3 data-ru="Зашифрованные Заметки и Мастер" data-en="Encrypted Peer Notes &amp; Wizard">Зашифрованные Заметки и Мастер</h3>
+          <p data-ru="Локальные приватные заметки о собеседниках (AES-256-GCM в novagram_peer_notes.vault) и удобный пошаговый Мастер первого запуска." data-en="Private local notes per contact or chat (AES-256-GCM sealed storage) plus guided Setup Wizard on first launch.">Локальные приватные заметки о собеседниках (AES-256-GCM в novagram_peer_notes.vault) и удобный пошаговый Мастер первого запуска.</p>
+        </article>
+        <article class="card">
           <h3 data-ru="Metadata-Shield 2.0" data-en="Metadata-Shield 2.0">Metadata-Shield 2.0</h3>
-          <p data-ru="Автоматическое удаление EXIF, XMP и GPS перед отправкой не только для JPEG/PNG, но и для WebP (с обновлением заголовков VP8X и RIFF), а также контейнеров MP4, M4A и MOV." data-en="Strips EXIF/XMP/GPS from JPEG/PNG plus WebP (VP8X flags &amp; RIFF size recalculation) and MP4/M4A/MOV udta/meta/uuid atoms prior to send.">Автоматическое удаление EXIF, XMP и GPS перед отправкой не только для JPEG/PNG, но и для WebP (с обновлением заголовков VP8X и RIFF), а также контейнеров MP4, M4A и MOV.</p>
+          <p data-ru="Автоматическое удаление EXIF, XMP и GPS до отправки из JPEG/PNG, WebP (с обновлением VP8X и RIFF), а также потоковая зачистка MP4, M4A и MOV." data-en="Automatic EXIF/XMP/GPS removal from JPEG, PNG, WebP (VP8X/RIFF recalculation) and streaming MP4/M4A/MOV atom stripping.">Автоматическое удаление EXIF, XMP и GPS до отправки из JPEG/PNG, WebP (с обновлением VP8X и RIFF), а также потоковая зачистка MP4, M4A и MOV.</p>
         </article>
         <article class="card">
           <h3 data-ru="SG1-Media v2 и OTR" data-en="SG1-Media v2 &amp; OTR">SG1-Media v2 и OTR</h3>
-          <p data-ru="AES-256-GCM шифрование с зачисткой метаданных до шифрования и непрозрачными сетевыми именами вложений sgv2_&lt;тип&gt;_&lt;id&gt;.sgenc плюс X25519 OTR." data-en="AES-256-GCM cipher with pre-encryption metadata stripping and opaque server filenames (sgv2_*), paired with X25519 + HKDF-SHA256 OTR.">AES-256-GCM шифрование с зачисткой метаданных до шифрования и непрозрачными сетевыми именами вложений <code>sgv2_&lt;тип&gt;_&lt;id&gt;.sgenc</code> плюс X25519 OTR.</p>
+          <p data-ru="AES-256-GCM шифрование файлов и голосовых с обезличенными сетевыми именами sgv2_&lt;тип&gt;_&lt;id&gt;.sgenc и эфемерным обменом X25519 + HKDF-SHA256." data-en="AES-256-GCM encryption for media and voice with opaque wire filenames (sgv2_*) paired with X25519 + HKDF-SHA256 OTR.">AES-256-GCM шифрование файлов и голосовых с обезличенными сетевыми именами sgv2_&lt;тип&gt;_&lt;id&gt;.sgenc и эфемерным обменом X25519 + HKDF-SHA256.</p>
         </article>
         <article class="card">
           <h3 data-ru="Приватность 2.0 «Периметр»" data-en="Privacy 2.0 Perimeter">Приватность 2.0 «Периметр»</h3>
-          <p data-ru="Гибкое ночное расписание тихого режима (22–7, 23–7, 21–8, 24/7 с переходом через полночь), тонкий Режим призрака и скрытые чаты вне списка и поиска." data-en="Configurable night-silent schedule including midnight wrap and 24/7 mode, fine-grained Ghost Mode and Hidden Chats removed from lists and search.">Гибкое ночное расписание тихого режима (22–7, 23–7, 21–8, 24/7 с переходом через полночь), тонкий Режим призрака и скрытые чаты вне списка и поиска.</p>
+          <p data-ru="Гибкое расписание тихого режима (включая 24/7 и переход через полночь), Режим призрака и Скрытые чаты вне списка и поиска." data-en="Configurable night-silent schedule including midnight wrap and 24/7 mode, fine-grained Ghost Mode and Hidden Chats.">Гибкое расписание тихого режима (включая 24/7 и переход через полночь), Режим призрака и Скрытые чаты вне списка и поиска.</p>
         </article>
         <article class="card">
-          <h3 data-ru="Карточка верификации SGB2" data-en="Interactive SGB2 Card">Карточка верификации SGB2</h3>
-          <p data-ru="Нажатие на галочку в профиле открывает карточку подлинности с Seq #, датой выдачи и проверкой ключа Ed25519 по реестру @systemgram_verify." data-en="Tapping a profile badge opens its interactive SGB2 verification card showing Seq #, issuance date and Ed25519 key anchored to @systemgram_verify.">Нажатие на галочку в профиле открывает карточку подлинности с Seq #, датой выдачи и проверкой ключа Ed25519 по реестру @systemgram_verify.</p>
+          <h3 data-ru="Аппаратные сейфы, Decoy и TGSM v3" data-en="Hardware Vaults, Decoy &amp; TGSM v3">Аппаратные сейфы, Decoy и TGSM v3</h3>
+          <p data-ru="Windows DPAPI, Android Keystore и Apple Keychain, экстренный PIN/Decoy/Kaboom и зашифрованные кроссплатформенные бэкапы TGSM3 (200k PBKDF2-SHA256)." data-en="DPAPI, Android Keystore and Apple Keychain combined with Emergency PIN/Decoy/Kaboom and 200k-iteration TGSM3 cross-platform backups.">Windows DPAPI, Android Keystore и Apple Keychain, экстренный PIN/Decoy/Kaboom и зашифрованные кроссплатформенные бэкапы TGSM3 (200k PBKDF2-SHA256).</p>
         </article>
         <article class="card">
-          <h3 data-ru="Кросс-бэкапы TGSM v3" data-en="TGSM v3 Backups">Кросс-бэкапы TGSM v3</h3>
-          <p data-ru="Зашифрованные бэкапы TGSM3: (PBKDF2-SHA256 на 200 000 итераций) для переноса Периметра, Metadata-Shield, иконки и значков между Windows, Android и iOS." data-en="TGSM3: backups powered by 200,000-iteration PBKDF2-SHA256 syncing Perimeter, Metadata-Shield, icon choice and badges across Windows, Android and iOS.">Зашифрованные бэкапы TGSM3: (PBKDF2-SHA256 на 200 000 итераций) для переноса Периметра, Metadata-Shield, иконки и значков между Windows, Android и iOS.</p>
+          <h3 data-ru="Защита секретов и антифишинг" data-en="Secret &amp; Phishing Guard">Защита секретов и антифишинг</h3>
+          <p data-ru="Распознавание 55+ видов API-ключей, токенов, JWT и сид-фраз до отправки, а также предупреждения о Punycode-ссылках и гомографах." data-en="Real-time detection of 55+ API key, JWT, private key and seed phrase leaks in the composer before sending plus Punycode warnings.">Распознавание 55+ видов API-ключей, токенов, JWT и сид-фраз до отправки, а также предупреждения о Punycode-ссылках и гомографах.</p>
         </article>
         <article class="card">
-          <h3 data-ru="Аппаратные сейфы и Decoy" data-en="Hardware Vaults &amp; Decoy">Аппаратные сейфы и Decoy</h3>
-          <p data-ru="Windows DPAPI, Android Keystore и iOS Keychain в связке с экстренным PIN-кодом, режимом приманки Decoy и мгновенным стиранием при подборе (Kaboom)." data-en="Windows DPAPI, Android Keystore and Apple Keychain combined with Emergency PIN, Decoy workspace and failed-attempt wipe (Kaboom).">Windows DPAPI, Android Keystore и Apple Keychain в связке с экстренным PIN-кодом, режимом приманки Decoy и мгновенным стиранием при подборе (Kaboom).</p>
+          <h3 data-ru="Калькулятор (= + Пробел) и Anti-Zalgo" data-en="Inline Math (= + Space) &amp; Anti-Zalgo">Калькулятор (= + Пробел) и Anti-Zalgo</h3>
+          <p data-ru="Вычисление выражений прямо в поле ввода с сохранением форматирования и автоматическая очистка Bidi-подмен и Zalgo." data-en="Evaluate arithmetic directly inside the message composer while preserving text formatting and strip Bidi/Zalgo spoofing.">Вычисление выражений прямо в поле ввода с сохранением форматирования и автоматическая очистка Bidi-подмен и Zalgo.</p>
         </article>
         <article class="card">
-          <h3 data-ru="Защита секретов и фишинга" data-en="Secret &amp; Phishing Guard">Защита секретов и фишинга</h3>
-          <p data-ru="Автообнаружение 55+ видов API-ключей, токенов, JWT, приватных ключей и сид-фраз в поле ввода до отправки плюс защита от Punycode-ссылок и гомографов." data-en="Real-time detection of 55+ API key, JWT, private key, and seed phrase leaks in the composer before sending, plus Punycode and mixed-script link warnings.">Автообнаружение 55+ видов API-ключей, токенов, JWT, приватных ключей и сид-фраз в поле ввода до отправки плюс защита от Punycode-ссылок и гомографов.</p>
-        </article>
-        <article class="card">
-          <h3 data-ru="Быстрые расчёты = и Anti-Zalgo" data-en="Inline Math = &amp; Anti-Zalgo">Быстрые расчёты = и Anti-Zalgo</h3>
-          <p data-ru="Мгновенное вычисление выражений по «= + Пробел» прямо в поле ввода (245*18= → 4410) и очистка невидимых Bidi-override/Zalgo искажений." data-en="Evaluate inline arithmetic with “= + Space” directly in the message composer (245*18= → 4410) and strip Bidi-spoofing and stacked Zalgo marks.">Мгновенное вычисление выражений по «= + Пробел» прямо в поле ввода (245*18= → 4410) и очистка невидимых Bidi-override/Zalgo искажений.</p>
-        </article>
-        <article class="card">
-          <h3 data-ru="Быстрые чаты Drag &amp; Drop и звук" data-en="Quick Chats Drag &amp; Drop &amp; Audio">Быстрые чаты Drag &amp; Drop и звук</h3>
-          <p data-ru="Закрепляемая полоса чатов с перетаскиванием плиток мышкой на Windows Desktop и настраиваемый низкочастотный тактильный отклик интерфейса." data-en="Pin favorite chats into a draggable horizontal strip on Windows Desktop, paired with toggleable tactile low-frequency UI feedback cues.">Закрепляемая полоса чатов с перетаскиванием плиток мышкой на Windows Desktop и настраиваемый низкочастотный тактильный отклик интерфейса.</p>
+          <h3 data-ru="Быстрые чаты и тактильный отклик" data-en="Quick Chats &amp; Tactile UI Sounds">Быстрые чаты и тактильный отклик</h3>
+          <p data-ru="Закрепляемая полоса избранных чатов с Drag &amp; Drop на Windows Desktop и настраиваемый низкочастотный тактильный звук интерфейса." data-en="Draggable pinned chats strip on Windows Desktop paired with optional low-frequency tactile UI feedback cues.">Закрепляемая полоса избранных чатов с Drag &amp; Drop на Windows Desktop и настраиваемый низкочастотный тактильный звук интерфейса.</p>
         </article>
       </div>
     </section>
 
     <section id="overview-en">
-      <h2>About SystemGram v8.0.0</h2>
+      <h2>About SystemGram v8.2.0</h2>
       <div class="english-box">
-        <strong>SystemGram</strong> is a cross-platform privacy-hardened Telegram client for <strong>Windows x64</strong>, <strong>Android (ARM64)</strong>, and <strong>iOS (SwiftUI + TDLib)</strong> maintained at <a href="https://github.com/Dimitriy1021/SystemGram">github.com/Dimitriy1021/SystemGram</a> and announced in <a href="https://t.me/systemgram_official">@systemgram_official</a>. Release <code>v8.0.0</code> unifies 8 faceted icon themes, <em>Metadata-Shield 2.0</em> (JPEG/PNG/WebP/MP4), <em>Privacy 2.0 Perimeter</em>, opaque <code>SG1-Media v2</code> filenames, interactive <code>SGB2</code> verification cards, and 200k-iteration <code>TGSM3:</code> cross-platform backups.
+        <strong>SystemGram</strong> is a cross-platform privacy-hardened Telegram client for <strong>Windows x64</strong>, <strong>Android (ARM64)</strong>, and <strong>iOS (SwiftUI + TDLib)</strong> maintained at <a href="https://github.com/Dimitriy1021/SystemGram">github.com/Dimitriy1021/SystemGram</a> and announced in <a href="https://t.me/systemgram_official">@systemgram_official</a>. Release <code>v8.2.0</code> brings built-in <strong>No-VPN connectivity</strong> (WSS relays, 3-segment TLS ClientHello &amp; 32 KB WS framing, DNS-over-HTTPS, 1.2s startup watchdog, and self-hosted Cloudflare Worker support for DC1–DC5), +32% faster WSS uploads, 14 app icons &amp; Desktop Icon Designer, 12×10 SGB2 badges, encrypted Peer Notes, and Setup Wizard.
       </div>
     </section>
 
     <footer>
-      <span>SystemGram v8.0.0 · @Dimitriy1021</span>
+      <span>SystemGram v8.2.0 · @Dimitriy1021</span>
       <span>
         <a href="https://github.com/Dimitriy1021/SystemGram">GitHub</a> ·
-        <a href="https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.0.0">Releases</a> ·
+        <a href="https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.2.0">Releases</a> ·
         <a href="https://t.me/systemgram_official">Telegram</a> ·
         <a href="sitemap.xml">Sitemap</a>
       </span>
@@ -445,12 +560,27 @@
     (function () {
       const btn = document.getElementById("langToggle");
       let lang = "ru";
+      let activeMedia = "banner";
+
+      function updateMediaLabel() {
+        const label = document.getElementById("mediaLabel");
+        if (!label) return;
+        const texts = {
+          banner: { ru: "Баннер релиза v8.2.0 · Работа без VPN", en: "Release v8.2.0 Banner · Works Without VPN" },
+          logo: { ru: "Логотип SystemGram v8.2.0 · NO VPN", en: "SystemGram v8.2.0 Logo · NO VPN" },
+          video16: { ru: "Видеообзор возможностей (16:9 · 60 fps)", en: "Feature Showcase (16:9 · 60 fps)" },
+          video9: { ru: "Вертикальный видеообзор (9:16 · 60 fps)", en: "Vertical Showcase (9:16 · 60 fps)" }
+        };
+        label.textContent = (texts[activeMedia] || texts.banner)[lang];
+      }
+
       btn.addEventListener("click", function () {
         lang = lang === "ru" ? "en" : "ru";
         document.documentElement.lang = lang;
         document.querySelectorAll("[data-ru][data-en]").forEach(function (el) {
           el.textContent = el.getAttribute("data-" + lang);
         });
+        updateMediaLabel();
       });
 
       const grid = document.getElementById("iconGrid");
@@ -467,28 +597,46 @@
           previewImg.src = "assets/icons/" + id + ".png";
           previewImg.alt = item.getAttribute("data-title");
           previewTitle.textContent = item.getAttribute("data-title");
-          previewMeta.textContent = "id: " + id + " · " + item.getAttribute("data-meta").split("·")[1].trim();
+          previewMeta.textContent = item.getAttribute("data-meta");
         });
       }
 
-      const vBtn = document.getElementById("videoFormatBtn");
+      const stage = document.getElementById("mediaStage");
+      const bannerImg = document.getElementById("heroBannerImg");
+      const logoImg = document.getElementById("heroLogoImg");
       const vEl = document.getElementById("promoVideo");
-      const vLabel = document.getElementById("videoFormatLabel");
-      if (vBtn && vEl && vLabel) {
-        let isVertical = false;
-        vBtn.addEventListener("click", function () {
-          isVertical = !isVertical;
-          const src = isVertical ? "assets/promo-9x16.mp4" : "assets/promo-16x9.mp4";
-          vEl.src = src;
-          vEl.load();
-          vLabel.textContent = isVertical
-            ? (lang === "ru" ? "Вертикальная версия v8.0.0 (9:16 · 60 fps)" : "Vertical Showcase v8.0.0 (9:16 · 60 fps)")
-            : (lang === "ru" ? "Обзор возможностей v8.0.0 (16:9 · 60 fps)" : "v8.0.0 Feature Showcase (16:9 · 60 fps)");
-          vBtn.textContent = isVertical
-            ? (lang === "ru" ? "Переключить на 16:9" : "Switch to 16:9")
-            : (lang === "ru" ? "Переключить на 9:16" : "Switch to 9:16");
+      const tabs = {
+        banner: document.getElementById("tabBanner"),
+        logo: document.getElementById("tabLogo"),
+        video16: document.getElementById("tabVideo16"),
+        video9: document.getElementById("tabVideo9")
+      };
+
+      function selectMedia(mode) {
+        activeMedia = mode;
+        Object.keys(tabs).forEach(function (k) {
+          if (tabs[k]) tabs[k].setAttribute("aria-pressed", k === mode ? "true" : "false");
         });
+        bannerImg.classList.toggle("hidden", mode !== "banner");
+        logoImg.classList.toggle("hidden", mode !== "logo");
+        const isVideo = mode === "video16" || mode === "video9";
+        vEl.classList.toggle("hidden", !isVideo);
+        stage.classList.toggle("is-video", isVideo);
+        if (isVideo) {
+          const wantSrc = mode === "video9" ? "assets/promo-9x16.mp4" : "assets/promo-16x9.mp4";
+          if (!vEl.currentSrc || vEl.currentSrc.indexOf(wantSrc) === -1) {
+            vEl.src = wantSrc;
+            vEl.load();
+          }
+        } else {
+          vEl.pause();
+        }
+        updateMediaLabel();
       }
+
+      Object.keys(tabs).forEach(function (k) {
+        if (tabs[k]) tabs[k].addEventListener("click", function () { selectMedia(k); });
+      });
     })();
   </script>
 </body>
