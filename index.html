@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SystemGram 8.3.0 — Приватный клиент Telegram без VPN</title>
-  <meta name="description" content="SystemGram 8.3.0 для Windows x64, Android ARM64 и iOS 16+: единый автоматический обход блокировок без VPN и системные темы Monet Black и Monet Light.">
-  <meta name="keywords" content="SystemGram, SystemGram 8.3.0, Telegram без VPN, Android APK, Windows x64, iOS IPA, Monet Black, Monet Light, E2EE, Metadata-Shield">
+  <title>SystemGram 8.3.0 — Telegram без VPN на 4G и Wi-Fi одной кнопкой (GitHub)</title>
+  <meta name="description" content="SystemGram v8.3.0 на GitHub — открытый клиент Telegram без VPN для Android APK и Windows x64: стабильная связь на 4G/LTE и Wi-Fi одной кнопкой, темы Monet Black и Monet Light, клиентское E2EE.">
+  <meta name="keywords" content="SystemGram, SystemGram GitHub, SystemGram v8.3.0, SystemGram скачать, Telegram без VPN, Telegram на 4G без VPN, Android APK, Windows x64, Monet Black, Monet Light, E2EE, Metadata-Shield">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://dimitriy1021.github.io/SystemGram/">
   <link rel="icon" type="image/png" href="assets/icons/default.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SystemGram 8.3.0 — Приватный клиент Telegram">
-  <meta property="og:description" content="Windows x64, Android ARM64 и iOS 16+. Автоматический обход блокировок без VPN, системные темы Monet Black / Monet Light и шифрование на устройстве.">
+  <meta property="og:site_name" content="SystemGram">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="SystemGram v8.3.0 — Telegram без VPN на 4G и Wi-Fi одной кнопкой">
+  <meta property="og:description" content="Официальная страница SystemGram на GitHub: автоматический обход блокировок на 4G/LTE и Wi-Fi без VPN, темы Monet Black / Monet Light и E2EE-защита для Android и Windows.">
   <meta property="og:url" content="https://dimitriy1021.github.io/SystemGram/">
   <meta property="og:image" content="https://dimitriy1021.github.io/SystemGram/assets/banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,13 +23,22 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "SystemGram",
+    "alternateName": ["SystemGram v8.3.0", "SystemGram GitHub", "СистемГрам"],
+    "description": "Приватный open-source клиент Telegram (GPL v3) для Android и Windows с автоматическим обходом блокировок без VPN на 4G/LTE и Wi-Fi одной кнопкой и темами Monet Black и Monet Light.",
     "softwareVersion": "8.3.0",
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
     "applicationCategory": "CommunicationApplication",
-    "operatingSystem": "Windows x64, Android, iOS",
+    "operatingSystem": "Windows x64, Android ARM64, iOS",
     "url": "https://dimitriy1021.github.io/SystemGram/",
     "downloadUrl": "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.3.0",
     "image": "https://dimitriy1021.github.io/SystemGram/assets/banner.jpg",
+    "featureList": [
+      "Автоматический обход блокировок без VPN одной кнопкой на 4G/LTE и Wi-Fi",
+      "Системные темы Monet Black и Monet Light с авто-переключением",
+      "Клиентское E2EE (SG1-Media v2, AES-256-GCM, X25519 OTR)",
+      "Metadata-Shield 2.0 для очистки EXIF, XMP, GPS и MP4-атомов",
+      "Режим призрака, Ночной периметр, Peer Notes и бэкапы .tgsm"
+    ],
     "author": {
       "@type": "Person",
       "name": "Dimitriy1021",
@@ -34,6 +46,7 @@
     },
     "sameAs": [
       "https://github.com/Dimitriy1021/SystemGram",
+      "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.3.0",
       "https://t.me/systemgram_official",
       "https://t.me/systemgram_verify"
     ],
@@ -42,6 +55,46 @@
       "price": "0",
       "priceCurrency": "USD"
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Как работает обход блокировок без VPN в SystemGram на 4G и Wi-Fi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "В SystemGram v8.3.0 включён единый автоматический переключатель «Обход блокировок» («Автоматически без VPN»). Клиент сам выбирает рабочий маршрут для Wi-Fi и мобильной сети 4G/LTE, удерживает WebSocket-сессию и не сбрасывает пользовательские настройки."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Где скачать официальный SystemGram для Android и Windows с GitHub?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Все официальные сборки Android APK, Windows Installer, Portable ZIP и архив исходников публикуются только в релизах GitHub-репозитория Dimitriy1021/SystemGram и на сайте dimitriy1021.github.io/SystemGram/ с контрольными суммами SHA-256."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Что изменилось в темах Monet Black и Monet Light в версии 8.3.0?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "На Android 12+ и Windows темы Monet Black и Monet Light автоматически подстраиваются под системную тему и цветовой акцент устройства, а темы, выбранные пользователем вручную, сохраняются при обновлении."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Какой официальный Telegram-канал проекта SystemGram и как проверить подлинность?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Официальный канал обновлений — @systemgram_official, реестр подписей — @systemgram_verify. Перед установкой APK или EXE сверяйте хэш файла со списком SHA256SUMS.txt из релиза на GitHub."
+        }
+      }
+    ]
   }
   </script>
   <style>
@@ -1072,6 +1125,38 @@
       </div>
     </section>
 
+    <section id="faq">
+      <div class="sec-head">
+        <div>
+          <h2 data-ru="Частые вопросы о SystemGram" data-en="Frequently Asked Questions">Частые вопросы о SystemGram</h2>
+          <p class="sec-desc" data-ru="Коротко о работе без VPN на 4G и Wi-Fi, официальных сборках на GitHub и проверке подлинности." data-en="Quick answers on one-tap no-VPN bypass over 4G and Wi-Fi, official GitHub builds, and verification.">Коротко о работе без VPN на 4G и Wi-Fi, официальных сборках на GitHub и проверке подлинности.</p>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="spec-k">FAQ · NO-VPN &amp; 4G/LTE</div>
+          <h3 data-ru="Как работает обход блокировок без VPN на 4G и Wi-Fi?" data-en="How does one-tap no-VPN work on 4G and Wi-Fi?">Как работает обход блокировок без VPN на 4G и Wi-Fi?</h3>
+          <p data-ru="В SystemGram v8.3.0 включён единый автоматический переключатель «Обход блокировок» («Автоматически без VPN»). Клиент сам выбирает рабочий маршрут для Wi-Fi и 4G/LTE, удерживает WebSocket-сессию и не сбрасывает настройки." data-en="SystemGram v8.3.0 enables a single Automatic Bypass toggle by default. It maintains independent runtime routes for Wi-Fi and 4G/LTE without overwriting user preferences.">В SystemGram v8.3.0 включён единый автоматический переключатель «Обход блокировок» («Автоматически без VPN»). Клиент сам выбирает рабочий маршрут для Wi-Fi и 4G/LTE, удерживает WebSocket-сессию и не сбрасывает настройки.</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">FAQ · GITHUB RELEASES</div>
+          <h3 data-ru="Где скачать официальный SystemGram для Android и Windows?" data-en="Where can I download official SystemGram builds?">Где скачать официальный SystemGram для Android и Windows?</h3>
+          <p data-ru="Официальные файлы Android APK, Windows Installer, Portable ZIP и исходный код публикуются только в релизах GitHub-репозитория Dimitriy1021/SystemGram и здесь на странице с SHA-256." data-en="Official Android APK, Windows Installer, Portable ZIP, and source tarballs are published exclusively on Dimitriy1021/SystemGram GitHub Releases with SHA-256 checksums.">Официальные файлы Android APK, Windows Installer, Portable ZIP и исходный код публикуются только в релизах GitHub-репозитория Dimitriy1021/SystemGram и здесь на странице с SHA-256.</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">FAQ · MONET THEMES</div>
+          <h3 data-ru="Как работают системные темы Monet Black и Monet Light?" data-en="How do Monet Black and Monet Light themes work?">Как работают системные темы Monet Black и Monet Light?</h3>
+          <p data-ru="На Android 12+ и Windows темы Monet Black и Monet Light автоматически переключаются по системной теме и подхватывают системный акцент, а темы, выбранные вручную, сохраняются после обновлений." data-en="On Android 12+ and Windows, Monet Black and Monet Light follow the OS dark/light mode and accent color automatically, while any manually picked theme is preserved.">На Android 12+ и Windows темы Monet Black и Monet Light автоматически переключаются по системной теме и подхватывают системный акцент, а темы, выбранные вручную, сохраняются после обновлений.</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">FAQ · OFFICIAL CHANNEL</div>
+          <h3 data-ru="Какой официальный Telegram-канал и как проверить файл?" data-en="Which Telegram channel is official and how do I verify files?">Какой официальный Telegram-канал и как проверить файл?</h3>
+          <p data-ru="Официальный канал обновлений — @systemgram_official, реестр подписей — @systemgram_verify. Перед запуском сверяйте SHA-256 скачанного файла с SHA256SUMS.txt в релизе GitHub." data-en="Our official channel is @systemgram_official and the signing registry is @systemgram_verify. Always verify downloaded files against SHA256SUMS.txt on GitHub.">Официальный канал обновлений — @systemgram_official, реестр подписей — @systemgram_verify. Перед запуском сверяйте SHA-256 скачанного файла с SHA256SUMS.txt в релизе GitHub.</p>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <span>SystemGram v8.3.0 · GNU GPL v3 · @Dimitriy1021</span>
       <div class="footer-links">
@@ -1105,8 +1190,8 @@
         lang = lang === "ru" ? "en" : "ru";
         document.documentElement.lang = lang;
         document.title = lang === "ru"
-          ? "SystemGram 8.3.0 — Приватный клиент Telegram без VPN"
-          : "SystemGram 8.3.0 — Private Telegram Client Without VPN";
+          ? "SystemGram 8.3.0 — Telegram без VPN на 4G и Wi-Fi одной кнопкой (GitHub)"
+          : "SystemGram 8.3.0 — Telegram Without VPN on 4G & Wi-Fi One-Tap (GitHub)";
         langBtn.textContent = lang === "ru" ? "EN" : "RU";
         document.querySelectorAll("[data-ru][data-en]").forEach(function (el) {
           el.textContent = el.getAttribute("data-" + lang);
