@@ -1,0 +1,39 @@
+{
+  "version": "8.3.2",
+  "tag": "v8.3.2",
+  "release_url": "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.3.2",
+  "published_at": "2026-12-15T06:40:00Z",
+  "body": "• Автообновление 2.0 включено по умолчанию через статический latest.json (без лимитов GitHub API) + фоллбэк DoH → системный DNS\n• Ручная кнопка «Проверить сейчас» работает даже при выключенной автопроверке\n• Починен подбор APK для 32-битных и lite-сборок + плашка «Что нового» после обновления\n• Исправлена работа standalone win64.exe/Portable при обновлении и прокси для живых видео-обоев Desktop\n• Опциональный прозрачный статус «Пользователь SystemGram» (по умолчанию ВЫКЛ, только Ed25519 доступ для @Dimitriy1021)\n• Кнопка «Подобрать быстрый маршрут», обновлённые дисклеймеры «О программе» и TRADEMARK_POLICY.md",
+  "assets": [
+    {
+      "name": "SystemGram-8.3.2-full-arm64.apk",
+      "size": 87461980,
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGram-8.3.2-full-arm64.apk",
+      "sha256": "9497a567ac06376ee5f4a4440b821ae9f346386d38d7bab3dfab7fdd4ced2d5d"
+    },
+    {
+      "name": "SystemGram-8.3.2-universal-32-64bit.apk",
+      "size": 72267698,
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGram-8.3.2-universal-32-64bit.apk",
+      "sha256": "bba963bd64070a8dac0019fb0a28b76052133d5001e90b66686e212f69b6aaae"
+    },
+    {
+      "name": "SystemGramSetup-8.3.2-x64.exe",
+      "size": 58203109,
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGramSetup-8.3.2-x64.exe",
+      "sha256": "0b48923d1fea76c41c59d903a92a7a404adc24b7d99ef4f8109ee60da2f47e1b"
+    },
+    {
+      "name": "SystemGram-Portable-8.3.2-win64.zip",
+      "size": 79155763,
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGram-Portable-8.3.2-win64.zip",
+      "sha256": "df5f31d0b7f3a6e112c198679ba1910eeaaba8689953e412706f65ed133afd54"
+    },
+    {
+      "name": "SystemGram-8.3.2-win64.exe",
+      "size": 243466752,
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGram-8.3.2-win64.exe",
+      "sha256": "f5d5a43c48398260144e3f55764a1ebe2658ef54eaae64169621af2f41ebb353"
+    }
+  ]
+}
