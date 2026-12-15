@@ -1,39 +1,39 @@
 {
-  "version": "8.3.2",
-  "tag": "v8.3.2",
-  "release_url": "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.3.2",
-  "published_at": "2026-12-15T06:40:00Z",
-  "body": "• Автообновление 2.0 включено по умолчанию через статический latest.json (без лимитов GitHub API) + фоллбэк DoH → системный DNS\n• Ручная кнопка «Проверить сейчас» работает даже при выключенной автопроверке\n• Починен подбор APK для 32-битных и lite-сборок + плашка «Что нового» после обновления\n• Исправлена работа standalone win64.exe/Portable при обновлении и прокси для живых видео-обоев Desktop\n• Опциональный прозрачный статус «Пользователь SystemGram» (по умолчанию ВЫКЛ, только Ed25519 доступ для @Dimitriy1021)\n• Кнопка «Подобрать быстрый маршрут», обновлённые дисклеймеры «О программе» и TRADEMARK_POLICY.md",
+  "version": "8.4.0",
+  "tag": "v8.4.0",
+  "release_url": "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.0",
+  "published_at": "2026-12-15T08:15:00Z",
+  "body": "• Анимированная заставка запуска (2 сек) с 10-лепестковым венцом MD3E в стиле Liquid Glass на Windows и Android\n• Обновлённое окно обновлений «Что нового» с карточками статуса, датой релиза, живым прогресс-баром и бэкапом настроек\n• Новый центр «Настройки SystemGram»: сетка 2×4, строка живого поиска, разделы «AI и Плагины» и «Фишки»\n• 4-шаговый визуальный мастер настройки на Android (темы Monet/OLED, форма аватаров, заставка, обход без VPN и статус)\n• Исправлены непрозрачный квадрат кнопки эмодзи и строка поиска на Desktop, чёрные вспышки при ресайзе, кнопки входа и форма своего аватара",
   "assets": [
     {
-      "name": "SystemGram-8.3.2-full-arm64.apk",
-      "size": 87461980,
-      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGram-8.3.2-full-arm64.apk",
-      "sha256": "9497a567ac06376ee5f4a4440b821ae9f346386d38d7bab3dfab7fdd4ced2d5d"
+      "name": "SystemGram-8.4.0-full-arm64.apk",
+      "size": 87473984,
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.0/SystemGram-8.4.0-full-arm64.apk",
+      "sha256": "9d0b82994713d08d354f7bb437b5c6eec5be98f362f5e98266d67036ac4172a8"
     },
     {
-      "name": "SystemGram-8.3.2-universal-32-64bit.apk",
-      "size": 72267698,
-      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGram-8.3.2-universal-32-64bit.apk",
-      "sha256": "bba963bd64070a8dac0019fb0a28b76052133d5001e90b66686e212f69b6aaae"
+      "name": "SystemGram-8.4.0-universal-32-64bit.apk",
+      "size": 72281446,
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.0/SystemGram-8.4.0-universal-32-64bit.apk",
+      "sha256": "ea1b946bc442ba762a3d2c744e18b0521f5f7cc61be528b8057ba4fe2ff248df"
     },
     {
-      "name": "SystemGramSetup-8.3.2-x64.exe",
-      "size": 58216444,
-      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGramSetup-8.3.2-x64.exe",
-      "sha256": "6ec5fa5b043c350c1d52280308d2cd5da2a2e59165db9b8fd4a23f21cdd77812"
+      "name": "SystemGramSetup-8.4.0-x64.exe",
+      "size": 58192440,
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.0/SystemGramSetup-8.4.0-x64.exe",
+      "sha256": "75c9e03cc5690bef21cfa7315926557e5cb84f82dee6586a97f845ac30308c4d"
     },
     {
-      "name": "SystemGram-Portable-8.3.2-win64.zip",
-      "size": 79165417,
-      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGram-Portable-8.3.2-win64.zip",
-      "sha256": "0357ff6faa5738899439558dc1733294488b9819ecc8415ce9bc928dfcb43d79"
+      "name": "SystemGram-Portable-8.4.0-win64.zip",
+      "size": 79229770,
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.0/SystemGram-Portable-8.4.0-win64.zip",
+      "sha256": "5226e2948510bce535837ad7e100e7924bcd23c0e8588c23bdbd10caceafcf6d"
     },
     {
-      "name": "SystemGram-8.3.2-win64.exe",
-      "size": 243484672,
-      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGram-8.3.2-win64.exe",
-      "sha256": "0fbef17435c4ee815fc0b5f65d6f7d2c28041184ce7d9b5c3559b65328374c19"
+      "name": "SystemGram-8.4.0-win64.exe",
+      "size": 243813888,
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.0/SystemGram-8.4.0-win64.exe",
+      "sha256": "9283a6f7a61b091914e19daf1610fc1ea59d0f502de2dc342f19ded7ff454787"
     }
   ]
 }
