@@ -19,21 +19,21 @@
     },
     {
       "name": "SystemGramSetup-8.3.2-x64.exe",
-      "size": 58203109,
+      "size": 58216444,
       "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGramSetup-8.3.2-x64.exe",
-      "sha256": "0b48923d1fea76c41c59d903a92a7a404adc24b7d99ef4f8109ee60da2f47e1b"
+      "sha256": "6ec5fa5b043c350c1d52280308d2cd5da2a2e59165db9b8fd4a23f21cdd77812"
     },
     {
       "name": "SystemGram-Portable-8.3.2-win64.zip",
-      "size": 79155763,
+      "size": 79165417,
       "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGram-Portable-8.3.2-win64.zip",
-      "sha256": "df5f31d0b7f3a6e112c198679ba1910eeaaba8689953e412706f65ed133afd54"
+      "sha256": "0357ff6faa5738899439558dc1733294488b9819ecc8415ce9bc928dfcb43d79"
     },
     {
       "name": "SystemGram-8.3.2-win64.exe",
-      "size": 243466752,
+      "size": 243484672,
       "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.3.2/SystemGram-8.3.2-win64.exe",
-      "sha256": "f5d5a43c48398260144e3f55764a1ebe2658ef54eaae64169621af2f41ebb353"
+      "sha256": "0fbef17435c4ee815fc0b5f65d6f7d2c28041184ce7d9b5c3559b65328374c19"
     }
   ]
 }
