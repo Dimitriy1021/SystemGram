@@ -1,45 +1,45 @@
 {
-    "version":  "8.4.1",
-    "tag":  "v8.4.1",
-    "release_url":  "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.1",
-    "published_at":  "2026-12-16T14:18:25Z",
-    "body":  "• Исправлена работа без VPN на мобильном интернете (4G/LTE / 464XLAT): корректный детект IPv4 поверх CLAT, 0 мс старт Cloudflare Anycast без блокирующего DoH и ограничение connectAny() до 9.5 с\n• Параллельная гонка DoH-провайдеров (Cloudflare, Google, AdGuard, Quad9, DNS-AI :853) за ~0.5 с и стабильный откат на MTProto Auto Proxy с передачей проверенного IP напрямую\n• Fail-closed E2EE и защита OTR от replay-сброса/подмены ключа на Android, Desktop и iOS\n• Шифрование PIN на iOS через Keychain AES-256-GCM с защитой от перевода часов (systemUptime) и усиленный Emergency Wipe\n• Ghost Mode для секретных чатов, оптимизация заставки запуска и защита от потери секретов при сбое Keystore",
+    "version":  "8.4.2",
+    "tag":  "v8.4.2",
+    "release_url":  "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.2",
+    "published_at":  "2026-12-16T17:34:52Z",
+    "body":  "• Мгновенный запуск на Android: сохранение рабочего маршрута по типу сети (Wi-Fi / 4G), определение сети до первого сокета в NovaWss.apply(), ускоренный Happy Eyeballs и кэширование быстрого MTProto-узла\n• Стабильное подключение на ПК: 0 мс Cloudflare Anycast + фоллбэк на :80 без ожидания DoH, WebSocket Ping/Pong keepalive каждые 20 с, перезапуск при смене сети и включённый DNS-AI DoH\n• Ускоренная отправка файлов через WSS на ПК: 1 МБ-фреймы вместо нарезки по 32 КБ, снятие синхронного flush() для потоковых данных и 4 параллельные upload-сессии для файлов \u003e= 2 МБ",
     "assets":  [
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.1/SystemGram-8.4.1-full-arm64.apk",
-                       "name":  "SystemGram-8.4.1-full-arm64.apk",
-                       "sha256":  "e7b3a339b28ac7c9da65b009e063ef774557e58f1b806d5d94a64818d2f5af2a",
-                       "size":  88233535
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGram-8.4.2-full-arm64.apk",
+                       "name":  "SystemGram-8.4.2-full-arm64.apk",
+                       "sha256":  "552334a2ddd1e766d2bf7916e990b17fd7d0feec03fe163d353ea76aa77fef29",
+                       "size":  88237631
                    },
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.1/SystemGram-8.4.1-universal-32-64bit.apk",
-                       "name":  "SystemGram-8.4.1-universal-32-64bit.apk",
-                       "sha256":  "9b1974694d736d70ce12ba138eb698cc51eda339cd778454376fb7121bdb47ef",
-                       "size":  115319817
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGram-8.4.2-universal-32-64bit.apk",
+                       "name":  "SystemGram-8.4.2-universal-32-64bit.apk",
+                       "sha256":  "63036115d9f22665cef348ae27d7e77cbc0f7c76cafba882507a16f22e289e45",
+                       "size":  115348489
                    },
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.1/SystemGramSetup-8.4.1-x64.exe",
-                       "name":  "SystemGramSetup-8.4.1-x64.exe",
-                       "sha256":  "b04f7718c7f6817d898ca188cf35811ff65053a0a534adc7ccfb9f55af87aa23",
-                       "size":  58196138
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGramSetup-8.4.2-x64.exe",
+                       "name":  "SystemGramSetup-8.4.2-x64.exe",
+                       "sha256":  "a143aa17ecdf31c0b65da98d4169f514d4fccff1be7b9bd6c16766772b2695b0",
+                       "size":  58186032
                    },
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.1/SystemGram-Portable-8.4.1-win64.zip",
-                       "name":  "SystemGram-Portable-8.4.1-win64.zip",
-                       "sha256":  "f3f6371e7a58f3f06ad45091310ab9fdfaaeb70c35efd3b99c592eb9be81fce3",
-                       "size":  79226274
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGram-Portable-8.4.2-win64.zip",
+                       "name":  "SystemGram-Portable-8.4.2-win64.zip",
+                       "sha256":  "27731b4039e3abef03ee53464aa64435a7040582e9ba702b79cc0f3550c1de06",
+                       "size":  79233170
                    },
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.1/SystemGram-8.4.1-win64.exe",
-                       "name":  "SystemGram-8.4.1-win64.exe",
-                       "sha256":  "dfe9be9e9d303f634e3bbefdd1ad1318edb3a5c97c1c4dcf9286c51eb85785bd",
-                       "size":  243851776
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGram-8.4.2-win64.exe",
+                       "name":  "SystemGram-8.4.2-win64.exe",
+                       "sha256":  "8ff9c5ab9fc369d07c1b73baccc830fafb7a1ee7d00320e1e0acecec82700c69",
+                       "size":  243856896
                    },
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.1/SystemGram-8.4.1-ios-unsigned.ipa",
-                       "name":  "SystemGram-8.4.1-ios-unsigned.ipa",
-                       "sha256":  "fbcb6cf7256c13669c9673253e7e099700bd05e7f542232dd87890bec0aadbee",
-                       "size":  18942870
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGram-8.4.2-ios-unsigned.ipa",
+                       "name":  "SystemGram-8.4.2-ios-unsigned.ipa",
+                       "sha256":  "ec9c7b1fafb8e7ddc989c8e8d07a193164b24406cf73b6943e588011278f0c2e",
+                       "size":  18942853
                    }
                ]
 }
