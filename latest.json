@@ -1,45 +1,51 @@
 {
-    "version":  "8.4.2",
-    "tag":  "v8.4.2",
-    "release_url":  "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.2",
-    "published_at":  "2026-12-16T17:34:52Z",
-    "body":  "• Мгновенный запуск на Android: сохранение рабочего маршрута по типу сети (Wi-Fi / 4G), определение сети до первого сокета в NovaWss.apply(), ускоренный Happy Eyeballs и кэширование быстрого MTProto-узла\n• Стабильное подключение на ПК: 0 мс Cloudflare Anycast + фоллбэк на :80 без ожидания DoH, WebSocket Ping/Pong keepalive каждые 20 с, перезапуск при смене сети и включённый DNS-AI DoH\n• Ускоренная отправка файлов через WSS на ПК: 1 МБ-фреймы вместо нарезки по 32 КБ, снятие синхронного flush() для потоковых данных и 4 параллельные upload-сессии для файлов \u003e= 2 МБ",
+    "version":  "8.4.3",
+    "tag":  "v8.4.3",
+    "release_url":  "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.3",
+    "published_at":  "2026-12-20T08:40:46Z",
+    "body":  "• Android: фикс MTS 5G LTE (кэш мёртвых TCP IP 45 с, пропуск plain WSS при blackhole, переход на MTProto-TLS, без hiddenapi setHostname на SDK 24+)\n• Desktop: автопереключение маршрутов под VPN (tun0/sing-tun), хеджированный DoH (1.5 с), запрет даунгрейда на ws://:80 при TLS-ошибках, строгие проверки RFC 6455, LocalVault/DPAPI для AI-ключей, X-SG-NONCE и фикс offset/гонок\n• Русский старт на ru-RU, спокойный синий редизайн Desktop, ускоренная заставка (0.9 с) и исправления стекла/аватарок/скролла/15-шагового мастера",
     "assets":  [
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGram-8.4.2-full-arm64.apk",
-                       "name":  "SystemGram-8.4.2-full-arm64.apk",
-                       "sha256":  "552334a2ddd1e766d2bf7916e990b17fd7d0feec03fe163d353ea76aa77fef29",
-                       "size":  88237631
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-8.4.3-full-arm64.apk",
+                       "name":  "SystemGram-8.4.3-full-arm64.apk",
+                       "sha256":  "135c2876e91fcbd2987fe565aa3d9e725bf2d589fcf46225a673d50cffc2f07d",
+                       "size":  88249919
                    },
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGram-8.4.2-universal-32-64bit.apk",
-                       "name":  "SystemGram-8.4.2-universal-32-64bit.apk",
-                       "sha256":  "63036115d9f22665cef348ae27d7e77cbc0f7c76cafba882507a16f22e289e45",
-                       "size":  115348489
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-8.4.3-universal-32-64bit.apk",
+                       "name":  "SystemGram-8.4.3-universal-32-64bit.apk",
+                       "sha256":  "8a3bbbec446c7ce0ded5d1fd78ad61c4f7c526face482436b1bb3e8d8a98f343",
+                       "size":  115364873
                    },
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGramSetup-8.4.2-x64.exe",
-                       "name":  "SystemGramSetup-8.4.2-x64.exe",
-                       "sha256":  "a143aa17ecdf31c0b65da98d4169f514d4fccff1be7b9bd6c16766772b2695b0",
-                       "size":  58186032
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGramSetup-8.4.3-x64.exe",
+                       "name":  "SystemGramSetup-8.4.3-x64.exe",
+                       "sha256":  "37c950efb7222940f0022b380717f03fa5e5ad575acb2468c552d79876dbccd6",
+                       "size":  58246557
                    },
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGram-Portable-8.4.2-win64.zip",
-                       "name":  "SystemGram-Portable-8.4.2-win64.zip",
-                       "sha256":  "27731b4039e3abef03ee53464aa64435a7040582e9ba702b79cc0f3550c1de06",
-                       "size":  79233170
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-Portable-8.4.3-win64.zip",
+                       "name":  "SystemGram-Portable-8.4.3-win64.zip",
+                       "sha256":  "6a3dba8807c959efd0178f5b72fc69c152fd85e14f7d9bd781fdc2504be9520f",
+                       "size":  79295067
                    },
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGram-8.4.2-win64.exe",
-                       "name":  "SystemGram-8.4.2-win64.exe",
-                       "sha256":  "8ff9c5ab9fc369d07c1b73baccc830fafb7a1ee7d00320e1e0acecec82700c69",
-                       "size":  243856896
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-8.4.3-win64.exe",
+                       "name":  "SystemGram-8.4.3-win64.exe",
+                       "sha256":  "95dda8b4c062772bc48573ec40ce409c7fe15f773557cb737af6c74560578962",
+                       "size":  244094464
                    },
                    {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGram-8.4.2-ios-unsigned.ipa",
-                       "name":  "SystemGram-8.4.2-ios-unsigned.ipa",
-                       "sha256":  "ec9c7b1fafb8e7ddc989c8e8d07a193164b24406cf73b6943e588011278f0c2e",
-                       "size":  18942853
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-8.4.3-ios-unsigned.ipa",
+                       "name":  "SystemGram-8.4.3-ios-unsigned.ipa",
+                       "sha256":  "9fe8f880100de21978b38f75c968d4ad9f9d2a8ff10895eb44161028216208e0",
+                       "size":  18966306
+                   },
+                   {
+                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-8.4.3-source.tar.gz",
+                       "name":  "SystemGram-8.4.3-source.tar.gz",
+                       "sha256":  "41afe596606dd6a80ba8be98845642dbc68c31f16cf881865c8b4e5023768dc4",
+                       "size":  274605532
                    }
                ]
 }
