@@ -1365,7 +1365,7 @@
         </div>
 
         <div class="studio-tabs" role="tablist" aria-label="Возможности Desktop">
-          <button class="studio-tab" type="button" role="tab" aria-selected="true" data-studio="wizard" data-ru="3D-мастер (14 шагов)" data-en="3D Wizard (14 Steps)">3D-мастер (14 шагов)</button>
+          <button class="studio-tab" type="button" role="tab" aria-selected="true" data-studio="wizard" data-ru="3D-мастер (15 шагов)" data-en="3D Wizard (15 Steps)">3D-мастер (15 шагов)</button>
           <button class="studio-tab" type="button" role="tab" aria-selected="false" data-studio="visuals" data-ru="Стекло, обои и 240 FPS" data-en="Glass, Wallpapers &amp; 240 FPS">Стекло, обои и 240 FPS</button>
           <button class="studio-tab" type="button" role="tab" aria-selected="false" data-studio="tools" data-ru="Инструменты для работы" data-en="Power Tools">Инструменты для работы</button>
           <button class="studio-tab" type="button" role="tab" aria-selected="false" data-studio="lite" data-ru="Лёгкий режим и профили" data-en="Lite Mode &amp; Presets">Лёгкий режим и профили</button>
@@ -1474,7 +1474,7 @@
             </div>
             <div class="spec-row">
               <dt>Secret Guard</dt>
-              <dd data-ru="Предупреждает при случайной отправке токенов, паролей и seed-фраз, очищает трекинг-хвосты ссылок (utm, fbclid) и Bidi/Zalgo-подмены." data-en="Flags 55+ token, password, and seed-phrase leaks before send, strips tracking query params, and neutralizes Bidi/Zalgo spoofing.">Предупреждает при случайной отправке токенов, паролей и seed-фраз, очищает трекинг-хвосты ссылок (utm, fbclid) и Bidi/Zalgo-подмены.</dd>
+              <dd data-ru="Предупреждает при случайной отправке токенов, паролей и seed-фраз (26 проверок на iOS, расширенный набор на Android/Desktop), очищает трекинг-хвосты ссылок (utm, fbclid) и Bidi/Zalgo-подмены." data-en="Flags token, password, and seed-phrase leaks before send (26 checks on iOS, extended rules on Android/Desktop), strips tracking query params, and neutralizes Bidi/Zalgo spoofing.">Предупреждает при случайной отправке токенов, паролей и seed-фраз (26 проверок на iOS, расширенный набор на Android/Desktop), очищает трекинг-хвосты ссылок (utm, fbclid) и Bidi/Zalgo-подмены.</dd>
             </div>
             <div class="spec-row">
               <dt data-ru="Сейф и Decoy PIN" data-en="Vault &amp; Decoy PIN">Сейф и Decoy PIN</dt>
@@ -1625,10 +1625,12 @@
             <div class="hash-stack">
               <div class="hash-line">
                 <span>SHA256</span>
-                <span class="hash-text" data-ru="Доступно в SHA256SUMS.txt текущего релиза" data-en="Verified inside release SHA256SUMS.txt">Доступно в SHA256SUMS.txt текущего релиза</span>
+                <span class="hash-text">ec9c7b1fafb8e7ddc989c8e8d07a193164b24406cf73b6943e588011278f0c2e</span>
+                <button class="copy-btn" type="button" data-copy="ec9c7b1fafb8e7ddc989c8e8d07a193164b24406cf73b6943e588011278f0c2e">Copy</button>
               </div>
             </div>
             <div class="dl-actions">
+              <span class="size-tag">18.1 MB</span>
               <a class="btn btn-ghost btn-sm" href="https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.2/SystemGram-8.4.2-ios-unsigned.ipa" data-ru="Скачать IPA" data-en="Download IPA">Скачать IPA</a>
             </div>
           </div>
@@ -1660,7 +1662,7 @@
         <div class="worker-banner">
           <div>
             <h3 data-ru="Нужен личный релей для сложных сетей?" data-en="Need a private relay for strict networks?">Нужен личный релей для сложных сетей?</h3>
-            <p data-ru="Разверните собственный Cloudflare Worker за 2 минуты из файла relay/cloudflare_worker.js (бесплатный лимит 100 000 запросов в сутки) и укажите URL в «Дополнительно → Свой Cloudflare Worker / Relay»." data-en="Deploy your own Cloudflare Worker in 2 minutes from relay/cloudflare_worker.js (free 100k requests/day tier) and paste its URL into Advanced → Custom Cloudflare Worker.">Разверните собственный Cloudflare Worker за 2 минуты из файла <code>relay/cloudflare_worker.js</code> (бесплатный лимит 100 000 запросов в сутки) и укажите URL в «Дополнительно → Свой Cloudflare Worker / Relay».</p>
+            <p><span data-ru="Разверните собственный Cloudflare Worker за 2 минуты из файла " data-en="Deploy your own Cloudflare Worker in 2 minutes from ">Разверните собственный Cloudflare Worker за 2 минуты из файла </span><code>relay/cloudflare_worker.js</code><span data-ru=" (бесплатный лимит 100 000 запросов в сутки) и укажите URL в «Дополнительно → Свой Cloudflare Worker / Relay»." data-en=" (free 100k requests/day tier) and paste its URL into Advanced → Custom Cloudflare Worker."> (бесплатный лимит 100 000 запросов в сутки) и укажите URL в «Дополнительно → Свой Cloudflare Worker / Relay».</span></p>
           </div>
           <a class="btn btn-ghost btn-sm" href="https://github.com/Dimitriy1021/SystemGram/blob/main/docs/RELAY_SETUP.md" data-ru="Открыть инструкцию" data-en="Read Setup Guide">Открыть инструкцию</a>
         </div>
@@ -1832,15 +1834,35 @@
       }
 
       // Copy SHA-256 buttons
+      function fallbackCopyText(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
       document.querySelectorAll(".copy-btn[data-copy]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const val = btn.getAttribute("data-copy");
-          if (!val || !navigator.clipboard) return;
-          navigator.clipboard.writeText(val).then(function () {
+          if (!val) return;
+          const markCopied = function () {
             const orig = btn.textContent;
             btn.textContent = lang === "ru" ? "Скопировано" : "Copied";
             setTimeout(function () { btn.textContent = orig; }, 1400);
-          }).catch(function () {});
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(markCopied).catch(function () {
+              if (fallbackCopyText(val)) markCopied();
+            });
+          } else if (fallbackCopyText(val)) {
+            markCopied();
+          }
         });
       });
     })();
