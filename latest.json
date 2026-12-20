@@ -1,51 +1,51 @@
 {
-    "version":  "8.4.3",
-    "tag":  "v8.4.3",
-    "release_url":  "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.3",
-    "published_at":  "2026-12-20T08:40:46Z",
-    "body":  "• Android: фикс MTS 5G LTE (кэш мёртвых TCP IP 45 с, пропуск plain WSS при blackhole, переход на MTProto-TLS, без hiddenapi setHostname на SDK 24+)\n• Desktop: автопереключение маршрутов под VPN (tun0/sing-tun), хеджированный DoH (1.5 с), запрет даунгрейда на ws://:80 при TLS-ошибках, строгие проверки RFC 6455, LocalVault/DPAPI для AI-ключей, X-SG-NONCE и фикс offset/гонок\n• Русский старт на ru-RU, спокойный синий редизайн Desktop, ускоренная заставка (0.9 с) и исправления стекла/аватарок/скролла/15-шагового мастера",
-    "assets":  [
-                   {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-8.4.3-full-arm64.apk",
-                       "name":  "SystemGram-8.4.3-full-arm64.apk",
-                       "sha256":  "135c2876e91fcbd2987fe565aa3d9e725bf2d589fcf46225a673d50cffc2f07d",
-                       "size":  88249919
-                   },
-                   {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-8.4.3-universal-32-64bit.apk",
-                       "name":  "SystemGram-8.4.3-universal-32-64bit.apk",
-                       "sha256":  "8a3bbbec446c7ce0ded5d1fd78ad61c4f7c526face482436b1bb3e8d8a98f343",
-                       "size":  115364873
-                   },
-                   {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGramSetup-8.4.3-x64.exe",
-                       "name":  "SystemGramSetup-8.4.3-x64.exe",
-                       "sha256":  "37c950efb7222940f0022b380717f03fa5e5ad575acb2468c552d79876dbccd6",
-                       "size":  58246557
-                   },
-                   {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-Portable-8.4.3-win64.zip",
-                       "name":  "SystemGram-Portable-8.4.3-win64.zip",
-                       "sha256":  "6a3dba8807c959efd0178f5b72fc69c152fd85e14f7d9bd781fdc2504be9520f",
-                       "size":  79295067
-                   },
-                   {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-8.4.3-win64.exe",
-                       "name":  "SystemGram-8.4.3-win64.exe",
-                       "sha256":  "95dda8b4c062772bc48573ec40ce409c7fe15f773557cb737af6c74560578962",
-                       "size":  244094464
-                   },
-                   {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-8.4.3-ios-unsigned.ipa",
-                       "name":  "SystemGram-8.4.3-ios-unsigned.ipa",
-                       "sha256":  "9fe8f880100de21978b38f75c968d4ad9f9d2a8ff10895eb44161028216208e0",
-                       "size":  18966306
-                   },
-                   {
-                       "url":  "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.3/SystemGram-8.4.3-source.tar.gz",
-                       "name":  "SystemGram-8.4.3-source.tar.gz",
-                       "sha256":  "41afe596606dd6a80ba8be98845642dbc68c31f16cf881865c8b4e5023768dc4",
-                       "size":  274605532
-                   }
-               ]
+    "version": "8.4.4",
+    "tag": "v8.4.4",
+    "release_url": "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.4",
+    "published_at": "2026-12-20T15:23:30Z",
+    "body": "• Desktop: редизайн Liquid Glass + MD3E (дымчатая палитра, 6 пресетов акцента включая «Дымчатую розу» #A6979C, Студия оформления с живым превью и карточками 2×3, 6-иконочная боковая панель, скруглённые стеклянные уведомления 18px и обновлённый центр обновлений)\n• Производительность: оптимизация CPU в ~9× (кэширование QPixmap-фона и токенов через Config::Revision(), клиппинг PaintGlassPanel, поштучный QRegion + 30 FPS для снегопада), адаптивные профили и автоочистка RAM\n• AI-чат со стримингом SSE и Markdown (блоки кода, списки, цитаты, кнопка остановки и копирования), музыкальный мини-остров с .lrc-текстами, режим стримера и кроссплатформенное шифрование чатов 🔒SG2: (Desktop, Android, iOS)",
+    "assets": [
+        {
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-full-arm64.apk",
+            "name": "SystemGram-8.4.4-full-arm64.apk",
+            "sha256": "6f69bf4722919ee390a1e7413ac27e0c38c99e4f51435ed27674109ea7e24648",
+            "size": 88258206
+        },
+        {
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-universal-32-64bit.apk",
+            "name": "SystemGram-8.4.4-universal-32-64bit.apk",
+            "sha256": "4b7e73b976e55f8e3a2a8dc332951e15f69707d6caa94040e7c38b20ac0b0cb5",
+            "size": 115369064
+        },
+        {
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGramSetup-8.4.4-x64.exe",
+            "name": "SystemGramSetup-8.4.4-x64.exe",
+            "sha256": "f44e8ef43ae28c5415100d4d5f930841a001879669fe8a51180df7857987a39e",
+            "size": 58281726
+        },
+        {
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-Portable-8.4.4-win64.zip",
+            "name": "SystemGram-Portable-8.4.4-win64.zip",
+            "sha256": "8acc6190882a51aaa1ff7d85658a09a0bccfc1ff883a3e1ce14bb4972e088317",
+            "size": 79382890
+        },
+        {
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-win64.exe",
+            "name": "SystemGram-8.4.4-win64.exe",
+            "sha256": "2e00e5049901ad4f5d31e131a2f4fb4d4859d352863a7a0153035766aaf2757e",
+            "size": 244445696
+        },
+        {
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-ios-unsigned.ipa",
+            "name": "SystemGram-8.4.4-ios-unsigned.ipa",
+            "sha256": "d05d35a0b0af17cd9b1d8a236abcdec2ef04cc9e3e19953ab5d903743941ee8c",
+            "size": 18997012
+        },
+        {
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-source.tar.gz",
+            "name": "SystemGram-8.4.4-source.tar.gz",
+            "sha256": "94053c7544627030e78b66d152899c2d906ae55911662e870b3b19ba176fd5ff",
+            "size": 274635502
+        }
+    ]
 }
