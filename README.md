@@ -1,63 +1,79 @@
 <div align="center">
 
-<img src="https://dimitriy1021.github.io/SystemGram/assets/banner.jpg" alt="SystemGram v8.4.4 — Telegram без VPN за 0.6 секунды" width="100%" />
+<img src="assets/SystemGram-8.4.5-banner.png" alt="SystemGram 8.4.5 — Telegram без VPN" width="100%" />
 
-# SystemGram
+# SystemGram — Telegram без VPN
 
-**Telegram без VPN за 0.6 секунды — независимый неофициальный клиент от Dimitriy1021.**  
-Открытый код для **Android (Universal 32+64 bit / ARM64)**, **Windows (x64)** и **iOS** под лицензией **GNU GPL v3** (с дополнительными условиями по [`TRADEMARK_POLICY.md`](https://github.com/Dimitriy1021/SystemGram-Source/blob/main/TRADEMARK_POLICY.md)).
+Независимый неофициальный клиент Telegram для Windows, Android и iOS от [Dimitriy1021](https://github.com/Dimitriy1021).
 
-[![Release v8.4.4](https://img.shields.io/badge/Release-v8.4.4-38BDF8?style=for-the-badge)](https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.4)
+SystemGram сам подбирает способ подключения к Telegram. Запускать отдельный VPN и переключать его при смене сети не нужно. Доступность соединения зависит от сети и оператора.
+
+[![Release v8.4.5](https://img.shields.io/badge/Release-v8.4.5-38BDF8?style=for-the-badge)](https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.5)
 [![License GPL v3](https://img.shields.io/badge/License-GPL%20v3-10B981?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![Website](https://img.shields.io/badge/Site-dimitriy1021.github.io-6366F1?style=for-the-badge)](https://dimitriy1021.github.io/SystemGram/)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-@systemgram__official-26A5E4?style=for-the-badge&logo=telegram)](https://t.me/systemgram_official)
 
-**[Русская версия](#-главное-в-systemgram-v844)** · **[English](#-systemgram-v844-overview-english)** · **[Скачать релиз](https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.4)** · **[Официальный сайт](https://dimitriy1021.github.io/SystemGram/)**
+[Скачать](#downloads) · [Что нового](#changes) · [English](#english) · [Официальный сайт](https://dimitriy1021.github.io/SystemGram/)
 
 </div>
 
----
+<a id="changes"></a>
+## Что нового в SystemGram 8.4.5
 
-## ⚡ Главное в SystemGram v8.4.4
+Откройте «Оформление и темы» → «Интерфейс» и потяните ползунок. На одном экране можно сравнить, как выглядит переписка днём и ночью.
 
-- **Редизайн Desktop Liquid Glass + MD3E:** спокойная дымчатая палитра без перенасыщения, новая Студия оформления с живым превью чата, 4 стиля, 6 пресетов акцента (включая «Дымчатую розу» `#A6979C`), сетка карточек модулей `2×3`, 6-иконочная боковая панель, стеклянные уведомления `18px` и обновлённый центр обновлений.
-- **Оптимизация CPU в ~9×:** lock-free `Config::Revision()`, кэш токенов/палитры, 1:1 `QPixmap`-кэш фона с клиппингом и поштучный `QRegion` + 30 FPS для снегопада (нагрузка главного потока снижена с ~80–93% одного ядра до ~8–9%, `<1%` общего CPU), адаптивные профили производительности и автоочистка RAM.
-- **AI-чат со стримингом SSE и Markdown:** ответы в реальном времени с блоками кода, списками, цитатами, сворачиваемыми настройками провайдера, остановкой генерации и копированием ответа.
-- **Кроссплатформенное шифрование `🔒SG2:`, музыкальный мини-остров и режим стримера:** случайная 16-байтная соль + 200 000 PBKDF2-HMAC-SHA256 + AAD на Desktop, Android и iOS, мини-остров плеера с `.lrc`-текстами и реальный режим стримера с маскировкой чатов и аватарок.
+- На Windows и Android выбирайте цвет, скругление и прозрачность сообщений в разделе «Своя тема». Готовые варианты хранятся во вкладке «Мои».
+- На Windows у значков и подписей стало больше контраста. Исправили подсветку быстрых чатов и счётчик непрочитанных на панели задач.
+- На Android кнопки учитывают настройку вибрации телефона. При быстрых нажатиях анимации не накладываются друг на друга.
+- На iPhone скрытые чаты блокируются при сворачивании приложения. В профиле появились публикации, архив и подарки.
 
----
+[Все изменения в 8.4.5](https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.5)
 
-## 📥 Скачать v8.4.4 (Официальные сборки)
+<a id="downloads"></a>
+## Скачать SystemGram 8.4.5
 
-| Платформа | Файл | Скачать |
-| --- | --- | --- |
-| **Android (Full ARM64)** | `SystemGram-8.4.4-full-arm64.apk` | [Скачать APK (84.2 MB)](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-full-arm64.apk) |
-| **Android (Universal 32+64 бит)** | `SystemGram-8.4.4-universal-32-64bit.apk` | [Скачать APK (110.0 MB)](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-universal-32-64bit.apk) |
-| **Windows x64 (Установщик)** | `SystemGramSetup-8.4.4-x64.exe` | [Скачать Setup (55.6 MB)](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGramSetup-8.4.4-x64.exe) |
-| **Windows x64 (Portable)** | `SystemGram-Portable-8.4.4-win64.zip` | [Скачать ZIP (75.7 MB)](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-Portable-8.4.4-win64.zip) |
-| **Windows x64 (Standalone EXE)** | `SystemGram-8.4.4-win64.exe` | [Скачать EXE (233.1 MB)](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-win64.exe) |
-| **iOS 16+ (Unsigned IPA)** | `SystemGram-8.4.4-ios-unsigned.ipa` | [Скачать IPA (18.1 MB)](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-ios-unsigned.ipa) |
-| **Исходный код (Source)** | `SystemGram-8.4.4-source.tar.gz` | [Скачать tar.gz (261.9 MB)](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-source.tar.gz) |
+| Платформа | Скачать | Размер |
+| --- | --- | ---: |
+| Windows x64 | [Установщик](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGramSetup-8.4.5-x64.exe) | 57.6 MiB |
+| Windows x64 без установки | [Портативная версия ZIP](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-Portable-8.4.5-win64.zip) | 80.3 MiB |
+| Windows x64, отдельный файл | [Программа EXE](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-8.4.5-win64.exe) | 233.6 MiB |
+| Android 7+ на ARM64 | [Подписанный APK](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-8.4.5-full-arm64.apk) | 85.2 MiB |
+| Android 7+ на ARMv7 и ARM64 | [Универсальный APK](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-8.4.5-universal-32-64bit.apk) | 111.0 MiB |
+| iOS 16+ на ARM64 | [IPA без подписи](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-8.4.5-ios-unsigned.ipa) | 27.5 MiB |
+| Исходный код с подмодулями | [Архив tar.gz](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-8.4.5-source.tar.gz) | 263.5 MiB |
 
-### 🔐 Проверка подлинности (SHA-256)
+Для большинства телефонов подойдёт APK ARM64. Для 32-битных устройств выберите универсальный APK. Сборки Windows выпущены без цифровой подписи.
+
+Для установки на iPhone подпишите IPA. При первом запуске понадобятся собственные Telegram API ID и API Hash, если они ещё не сохранены на устройстве.
+
+[Контрольные суммы SHA-256](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SHA256SUMS.txt) · [Все выпуски](https://github.com/Dimitriy1021/SystemGram/releases)
+
+<details>
+<summary>Проверить SHA-256 файлов</summary>
 
 ```text
-6f69bf4722919ee390a1e7413ac27e0c38c99e4f51435ed27674109ea7e24648  SystemGram-8.4.4-full-arm64.apk
-4b7e73b976e55f8e3a2a8dc332951e15f69707d6caa94040e7c38b20ac0b0cb5  SystemGram-8.4.4-universal-32-64bit.apk
-2e00e5049901ad4f5d31e131a2f4fb4d4859d352863a7a0153035766aaf2757e  SystemGram-8.4.4-win64.exe
-f44e8ef43ae28c5415100d4d5f930841a001879669fe8a51180df7857987a39e  SystemGramSetup-8.4.4-x64.exe
-8acc6190882a51aaa1ff7d85658a09a0bccfc1ff883a3e1ce14bb4972e088317  SystemGram-Portable-8.4.4-win64.zip
-d05d35a0b0af17cd9b1d8a236abcdec2ef04cc9e3e19953ab5d903743941ee8c  SystemGram-8.4.4-ios-unsigned.ipa
-94053c7544627030e78b66d152899c2d906ae55911662e870b3b19ba176fd5ff  SystemGram-8.4.4-source.tar.gz
+03253ca34ce41a1dd411ec0b178561bca53198a5de78518b01fb9add8e5118af  SystemGram-8.4.5-full-arm64.apk
+bc4b1028a87532b38f3517a34a8a297f556cab67d04965ba928e56c9a2706c92  SystemGram-8.4.5-universal-32-64bit.apk
+a43469c2b66ba7c4bd64c6226e50cd2f92303e3c43ceb389c260d7c897494629  SystemGramSetup-8.4.5-x64.exe
+0ff71aa679f499171b694a8644fe8cf585a4f71a0e166bbc3c82303e72464c50  SystemGram-Portable-8.4.5-win64.zip
+dcfc3ed7ea69cf2d87630a846ced1a9e1360440f21d76806f9fa78a4c7043a1f  SystemGram-8.4.5-win64.exe
+4640d607f27cf366e7923fbf450fad9d0f3b61d7bcb7ea1631fab70474718dab  SystemGram-8.4.5-ios-unsigned.ipa
+1fca4e76371178f1cc2e29a9fb3f15276f3200ab9163c6484b51f065cd00acb3  SystemGram-8.4.5-source.tar.gz
 ```
 
----
+</details>
 
-## 🌐 SystemGram v8.4.4 Overview (English)
+Исходный код доступен под лицензией [GNU GPL v3](LICENSE). См. также [условия использования бренда](TRADEMARK_POLICY.md) и [дополнительные условия exteraGram](ADDITIONAL_TERMS.md).
 
-**SystemGram** is an independent unofficial Telegram client (**GNU GPL v3**) created by **Dimitriy1021** (`@Dimitriy1021`, not affiliated with Telegram FZ-LLC) for **Android**, **Windows**, and **iOS** featuring **instant no-VPN bypass**, **Liquid Glass + MD3E redesign**, **~9× Desktop CPU optimization**, **streaming SSE AI chat with Markdown**, **cross-platform `🔒SG2:` chat encryption**, **Music Island with local `.lrc` lyrics**, and **Auto-Updater 2.0**.
+<a id="english"></a>
+## SystemGram 8.4.5 in English
 
-- 🌐 **Website:** https://dimitriy1021.github.io/SystemGram/
-- 📦 **Releases:** https://github.com/Dimitriy1021/SystemGram/releases
-- 💻 **Source Code:** https://github.com/Dimitriy1021/SystemGram-Source
-- 📣 **Telegram:** https://t.me/systemgram_official
+SystemGram is an independent, unofficial Telegram client for Windows, Android and iOS, developed by Dimitriy1021. It is not affiliated with Telegram.
+
+Connect to Telegram without running a separate VPN app. SystemGram automatically selects a connection method. Availability depends on your network.
+
+This release adds a side-by-side day and night preview, improves chat navigation on Windows and follows Android's haptic feedback settings. On iOS, hidden chats lock when the app moves to the background. Profiles now include stories, archived stories where permitted, and gifts.
+
+[Downloads](#downloads) · [Source archive](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-8.4.5-source.tar.gz) · [SHA-256 checksums](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SHA256SUMS.txt) · [Telegram channel](https://t.me/systemgram_official)
+
+Both Android packages are signed. Windows builds and the iOS archive are unsigned. Sign the IPA before installation. On first launch, enter your own Telegram API ID and API hash unless they are already saved on your device.
