@@ -1,51 +1,51 @@
 {
-    "version": "8.4.4",
-    "tag": "v8.4.4",
-    "release_url": "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.4",
-    "published_at": "2026-12-20T15:23:30Z",
-    "body": "• Desktop: редизайн Liquid Glass + MD3E (дымчатая палитра, 6 пресетов акцента включая «Дымчатую розу» #A6979C, Студия оформления с живым превью и карточками 2×3, 6-иконочная боковая панель, скруглённые стеклянные уведомления 18px и обновлённый центр обновлений)\n• Производительность: оптимизация CPU в ~9× (кэширование QPixmap-фона и токенов через Config::Revision(), клиппинг PaintGlassPanel, поштучный QRegion + 30 FPS для снегопада), адаптивные профили и автоочистка RAM\n• AI-чат со стримингом SSE и Markdown (блоки кода, списки, цитаты, кнопка остановки и копирования), музыкальный мини-остров с .lrc-текстами, режим стримера и кроссплатформенное шифрование чатов 🔒SG2: (Desktop, Android, iOS)",
+    "version": "8.4.5",
+    "tag": "v8.4.5",
+    "release_url": "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.5",
+    "body": "Telegram без VPN. SystemGram автоматически подбирает способ подключения. Доступность зависит от сети.\n\nВ «Оформлении и темах» сравните светлый и тёмный режимы одним движением ползунка.\n\n• Windows — более контрастная панель, до трёх тем форума в строке, исправленные подсветка и счётчик непрочитанных.\n• Android — кнопки учитывают настройки вибрации, а анимации больше не накладываются друг на друга.\n• iOS — публикации, архив и подарки в профиле. Скрытые чаты блокируются при сворачивании приложения.",
     "assets": [
         {
-            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-full-arm64.apk",
-            "name": "SystemGram-8.4.4-full-arm64.apk",
-            "sha256": "6f69bf4722919ee390a1e7413ac27e0c38c99e4f51435ed27674109ea7e24648",
-            "size": 88258206
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-8.4.5-full-arm64.apk",
+            "name": "SystemGram-8.4.5-full-arm64.apk",
+            "sha256": "03253ca34ce41a1dd411ec0b178561bca53198a5de78518b01fb9add8e5118af",
+            "size": 89306839
         },
         {
-            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-universal-32-64bit.apk",
-            "name": "SystemGram-8.4.4-universal-32-64bit.apk",
-            "sha256": "4b7e73b976e55f8e3a2a8dc332951e15f69707d6caa94040e7c38b20ac0b0cb5",
-            "size": 115369064
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-8.4.5-universal-32-64bit.apk",
+            "name": "SystemGram-8.4.5-universal-32-64bit.apk",
+            "sha256": "bc4b1028a87532b38f3517a34a8a297f556cab67d04965ba928e56c9a2706c92",
+            "size": 116413601
         },
         {
-            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGramSetup-8.4.4-x64.exe",
-            "name": "SystemGramSetup-8.4.4-x64.exe",
-            "sha256": "f44e8ef43ae28c5415100d4d5f930841a001879669fe8a51180df7857987a39e",
-            "size": 58281726
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGramSetup-8.4.5-x64.exe",
+            "name": "SystemGramSetup-8.4.5-x64.exe",
+            "sha256": "a43469c2b66ba7c4bd64c6226e50cd2f92303e3c43ceb389c260d7c897494629",
+            "size": 60403666
         },
         {
-            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-Portable-8.4.4-win64.zip",
-            "name": "SystemGram-Portable-8.4.4-win64.zip",
-            "sha256": "8acc6190882a51aaa1ff7d85658a09a0bccfc1ff883a3e1ce14bb4972e088317",
-            "size": 79382890
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-Portable-8.4.5-win64.zip",
+            "name": "SystemGram-Portable-8.4.5-win64.zip",
+            "sha256": "0ff71aa679f499171b694a8644fe8cf585a4f71a0e166bbc3c82303e72464c50",
+            "size": 84224064
         },
         {
-            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-win64.exe",
-            "name": "SystemGram-8.4.4-win64.exe",
-            "sha256": "2e00e5049901ad4f5d31e131a2f4fb4d4859d352863a7a0153035766aaf2757e",
-            "size": 244445696
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-8.4.5-win64.exe",
+            "name": "SystemGram-8.4.5-win64.exe",
+            "sha256": "dcfc3ed7ea69cf2d87630a846ced1a9e1360440f21d76806f9fa78a4c7043a1f",
+            "size": 244907520
         },
         {
-            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-ios-unsigned.ipa",
-            "name": "SystemGram-8.4.4-ios-unsigned.ipa",
-            "sha256": "d05d35a0b0af17cd9b1d8a236abcdec2ef04cc9e3e19953ab5d903743941ee8c",
-            "size": 18997012
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-8.4.5-ios-unsigned.ipa",
+            "name": "SystemGram-8.4.5-ios-unsigned.ipa",
+            "sha256": "4640d607f27cf366e7923fbf450fad9d0f3b61d7bcb7ea1631fab70474718dab",
+            "size": 28867067
         },
         {
-            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.4/SystemGram-8.4.4-source.tar.gz",
-            "name": "SystemGram-8.4.4-source.tar.gz",
-            "sha256": "94053c7544627030e78b66d152899c2d906ae55911662e870b3b19ba176fd5ff",
-            "size": 274635502
+            "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.5/SystemGram-8.4.5-source.tar.gz",
+            "name": "SystemGram-8.4.5-source.tar.gz",
+            "sha256": "1fca4e76371178f1cc2e29a9fb3f15276f3200ab9163c6484b51f065cd00acb3",
+            "size": 276311843
         }
-    ]
+    ],
+    "published_at": "2026-12-22T12:53:13Z"
 }
