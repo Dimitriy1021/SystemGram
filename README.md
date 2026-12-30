@@ -13,7 +13,7 @@ SystemGram сам подбирает способ подключения к Tele
 [![Website](https://img.shields.io/badge/Site-dimitriy1021.github.io-6366F1?style=for-the-badge)](https://dimitriy1021.github.io/SystemGram/)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-@systemgram__official-26A5E4?style=for-the-badge&logo=telegram)](https://t.me/systemgram_official)
 
-[Скачать](#downloads) · [Что нового](#changes) · [English](#english) · [Официальный сайт](https://dimitriy1021.github.io/SystemGram/)
+[Android 8.4.7](https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.7-android) · [Скачать](#downloads) · [Что нового](#changes) · [English](#english) · [Официальный сайт](https://dimitriy1021.github.io/SystemGram/)
 
 </div>
 
@@ -30,7 +30,13 @@ SystemGram сам подбирает способ подключения к Tele
 [Все изменения в 8.4.5](https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.5)
 
 <a id="downloads"></a>
-## Скачать SystemGram 8.4.5
+## Скачать SystemGram — актуальные версии
+
+**Android 8.4.7 (новый выпуск):** [ARM64 APK](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.7-android/SystemGram-8.4.7-full-arm64.apk) · [Universal APK (32/64 бит)](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.7-android/SystemGram-8.4.7-universal-32-64bit.apk) · [исходный код](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.7-android/SystemGram-8.4.7-source.tar.gz) · [SHA-256](https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.7-android/SHA256SUMS.txt).
+
+Если уже установлена Universal, для ручного обновления используйте Universal. Windows и iOS остаются на версии 8.4.5. Ниже — файлы выпуска 8.4.5.
+
+### Скачать SystemGram 8.4.5
 
 | Платформа | Скачать | Размер |
 | --- | --- | ---: |
@@ -67,6 +73,8 @@ dcfc3ed7ea69cf2d87630a846ced1a9e1360440f21d76806f9fa78a4c7043a1f  SystemGram-8.4
 
 <a id="english"></a>
 ## SystemGram 8.4.5 in English
+
+**Current Android release:** [8.4.7](https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.7-android). Windows and iOS remain at 8.4.5. See [Downloads](#downloads) for all platforms.
 
 SystemGram is an independent, unofficial Telegram client for Windows, Android and iOS, developed by Dimitriy1021. It is not affiliated with Telegram.
 
