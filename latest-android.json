@@ -1,0 +1,27 @@
+{
+  "version": "8.4.7",
+  "tag": "v8.4.7",
+  "release_url": "https://github.com/Dimitriy1021/SystemGram/releases/tag/v8.4.7-android",
+  "body": "SystemGram для Android · sg27\n\nОбновили оформление светлой и тёмной тем, экран приветствия и панель ввода сообщений. Исправили расположение заголовков в настройках и поведение значка при запуске.\n\nДля большинства современных телефонов подойдёт ARM64. Если не знаете, какой вариант выбрать, скачайте Universal (32 и 64 бита).\n\nРелиз только для Android. Бета устанавливается отдельно и в эту сборку не входит.\n\nЕсли у вас уже установлена Universal, для ручного обновления выбирайте Universal, не удаляя приложение. ARM64 и Universal имеют разные коды сборки; переход Universal → ARM64 той же версии Android может отклонить как понижение.\n\nАвтообновление Android теперь независимое от Windows и iOS.\n",
+  "assets": [
+    {
+      "name": "SystemGram-8.4.7-full-arm64.apk",
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.7-android/SystemGram-8.4.7-full-arm64.apk",
+      "size": 99762841,
+      "sha256": "ab88a184f44fd8c00af59bed61fa6397dfc39c7244b579629dfe15ce55016d88"
+    },
+    {
+      "name": "SystemGram-8.4.7-universal-32-64bit.apk",
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.7-android/SystemGram-8.4.7-universal-32-64bit.apk",
+      "size": 126918755,
+      "sha256": "2251bd1a9fa2199ae7cab09f476b7ef157eb88b3787d51abf775c64a1b4ea532"
+    },
+    {
+      "name": "SystemGram-8.4.7-source.tar.gz",
+      "url": "https://github.com/Dimitriy1021/SystemGram/releases/download/v8.4.7-android/SystemGram-8.4.7-source.tar.gz",
+      "size": 809549246,
+      "sha256": "1dcd67672501f8a859afd4b4f20d1880a49e24c16af1514ca0f25dd227bc17bd"
+    }
+  ],
+  "published_at": "2026-12-30T15:08:06Z"
+}
